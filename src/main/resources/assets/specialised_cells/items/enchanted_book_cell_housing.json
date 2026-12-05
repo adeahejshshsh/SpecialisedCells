@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "specialised_cells:item/enchanted_book_cell_housing"
+  }
+}

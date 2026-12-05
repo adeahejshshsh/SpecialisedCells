@@ -1,0 +1,4 @@
+// 26.1.2	2026-12-05T04:38:49.988777555	vanilla/Tags for minecraft:item mod id specialised_cells
+f0f936563f5eb2f1b8b661d999be9c18424905c7 data/c/tags/item/storage_blocks/raw_materials.json
+29cce5e049d45a9ff3dcc4c53d2c2132a861ef7e data/specialised_cells/tags/item/armory_cell_storable.json
+e33474457cb294b145ee24b657c2f1322450b507 data/specialised_cells/tags/item/ore_cell_storable.json

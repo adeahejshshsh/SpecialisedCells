@@ -1,0 +1,7 @@
+build/
+run/
+.gradle/
+*.log
+
+# 第三方二进制依赖：用 bash fetch-deps.sh 获取
+libs/*.jar
