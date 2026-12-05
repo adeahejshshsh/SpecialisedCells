@@ -1,11 +1,7 @@
 MIT License
 
-Copyright (c) 2023 Thiakil (original author of Specialised Cells, https://github.com/thiakil/SpecialisedCells)
-Copyright (c) 2026 adeahejshshsh (NeoForge 1.21.1 / 26.1.2 port)
-
-This project is a derivative work of Specialised Cells by Thiakil, used and
-redistributed under the terms of the MIT License reproduced below. The original
-author's copyright notice is retained as required.
+Copyright (c) 2023 Thiakil
+Copyright (c) 2026 adeahejshshsh
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
