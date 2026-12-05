@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:golden_boots",
+    "H": "ae2:item_cell_housing",
+    "L": "minecraft:golden_pickaxe",
+    "R": "minecraft:golden_sword",
+    "T": "minecraft:golden_helmet"
+  },
+  "pattern": [
+    " T ",
+    "LHR",
+    " B "
+  ],
+  "result": {
+    "id": "specialised_cells:armory_cell_housing"
+  }
+}

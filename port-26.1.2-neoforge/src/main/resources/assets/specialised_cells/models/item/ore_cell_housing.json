@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "specialised_cells:item/tools_cell_housing"
+  }
+}

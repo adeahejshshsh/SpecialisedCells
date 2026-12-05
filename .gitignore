@@ -1,0 +1,19 @@
+# Gradle
+build/
+.gradle/
+run/
+
+# 构建日志（docs/logs 下的验证日志要保留）
+*.log
+!docs/logs/*.log
+
+# 第三方二进制依赖：用 tools/fetch-deps.sh 获取
+port-*/libs/*.jar
+
+# 本地参考材料（AE2 源码克隆、官方元数据、上游快照），不随仓库分发
+.tmp/
+upstream/
+
+# 系统垃圾
+.DS_Store
+*~

@@ -1,0 +1,15 @@
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_rejects_non_ore
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_accepts_ore
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_counts_insert
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_persists
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_extract
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS ore_cell_empty_after_extract
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS armory_cell_accepts_sword
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS armory_cell_rejects_ore
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS book_cell_dedupes_same_enchantment
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS book_cell_counts_new_enchantment
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS book_cell_rejects_non_book
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS config_accepts_whitelisted
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST PASS config_rejects_others
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST SUMMARY passed=13 failed=0
+[04:51:19] [Server thread/INFO] [co.ad.sp.SpecialisedCells/]: SELFTEST RESULT PASS

@@ -1,0 +1,317 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :downloadAssets UP-TO-DATE
+> Task :prepareClientDataRun UP-TO-DATE
+
+> Task :runClientData
+2026-12-05T04:38:37.859475789Z main WARN Advanced terminal features are not available in this environment
+[04:38:38] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 161ms
+[04:38:38] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 11.0.15 (CLIENT in DEV)
+[04:38:38] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path GAMEDIR is /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path JIJ_CACHEDIR is /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/.cache/jij
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path MODSDIR is /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/mods
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path CONFIGDIR is /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/config
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.FMLPaths/CORE]: Path FMLCONFIG is /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/config/fml.toml
+[04:38:38] [ForkJoinPool.commonPool-worker-1/DEBUG] [ne.ne.fm.lo.EarlyServiceDiscovery/]: /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/11.0.15/b254aa4ec40828f8ce65411dcb7fb9f6ce008064/earlydisplay-11.0.15.jar contains early service net.neoforged.neoforgespi.earlywindow.ImmediateWindowProvider
+[04:38:38] [ForkJoinPool.commonPool-worker-5/DEBUG] [ne.ne.fm.lo.EarlyServiceDiscovery/]: /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar contains early service net.neoforged.neoforgespi.locating.IDependencyLocator
+[04:38:38] [ForkJoinPool.commonPool-worker-5/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar with languages []
+[04:38:38] [ForkJoinPool.commonPool-worker-1/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/11.0.15/b254aa4ec40828f8ce65411dcb7fb9f6ce008064/earlydisplay-11.0.15.jar with languages []
+[04:38:38] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 95) in 57ms
+[04:38:38] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[04:38:38] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/11.0.15/b254aa4ec40828f8ce65411dcb7fb9f6ce008064/earlydisplay-11.0.15.jar
+[04:38:38] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 0 implementations of GraphicsBootstrapper:
+[04:38:38] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 4 implementations of IModFileCandidateLocator:
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.GameLocator from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.InDevFolderLocator from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	    1000 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.InDevJarLocator from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - [built-in] net.neoforged.fml.loading.moddiscovery.locators.ModsFolderLocator from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 2 implementations of IModFileReader:
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - net.neoforged.fml.loading.moddiscovery.readers.JarModsDotTomlModFileReader from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	   -1000 - net.neoforged.fml.loading.moddiscovery.readers.NestedLibraryModReader from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 1 implementations of IDependencyLocator:
+[04:38:38] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	       0 - net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.lo.RequiredSystemFiles/]: Found NeoForge MANIFEST.MF in jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar)
+[04:38:38] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file minecraft-patched-26.1.2.130.jar with {minecraft} mods - versions {26.1.2}
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/moddev/artifacts/minecraft-patched-26.1.2.130.jar with languages [LanguageSpec[languageName=minecraft, acceptedVersions=1]]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file neoforge-26.1.2.130-universal.jar with {neoforge} mods - versions {26.1.2.130}
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[3,]]]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=neoforge.mixins.json, requiredMods=[], behaviorVersion=null]
+[04:38:38] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates specialised_cells%%/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/classes/java/main:specialised_cells%%/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/resources/main from env
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/classes/java/main
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {specialised_cells} mods - versions {1.4.0+26.1.2}
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/classes/java/main with languages [LanguageSpec[languageName=javafml, acceptedVersions=[4,)]]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModDiscoverer/]: Skipping /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/moddev/artifacts/minecraft-patched-26.1.2.130.jar because it was already located earlier
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModDiscoverer/]: Skipping /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar because it was already located earlier
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/mods/appliedenergistics2-26.1.14-beta.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file appliedenergistics2-26.1.14-beta.jar with {ae2} mods - versions {26.1.14-beta}
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/mods/appliedenergistics2-26.1.14-beta.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=[1,)]]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=ae2.mixins.json, requiredMods=[], behaviorVersion=null]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileParser/LOADING]: Considering mod file candidate /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/mods/guideme-26.1.17-beta.jar
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file guideme-26.1.17-beta.jar with {guideme} mods - versions {26.1.17-beta}
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/mods/guideme-26.1.17-beta.jar with languages [LanguageSpec[languageName=javafml, acceptedVersions=*]]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=guideme.mixins.json, requiredMods=[], behaviorVersion=null]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Found mixin config MixinConfig[config=guideme.optional.mixins.json, requiredMods=[], behaviorVersion=null]
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/.cache/jij/f0c3e3c1ad835b80e70cb3f78359b71f107f74689523b4fb391f160ee487cfbf/mixinextras-neoforge-0.5.5.jar with languages []
+[04:38:38] [main/DEBUG] [ne.ne.fm.lo.mo.ModFile/LOADING]: Loading mod file /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/run/.cache/jij/909b72f1d8225a13c4f00a23b3a5d04217543745de857d98694d4943708fc969/net.neoforged.neoforge-coremods-26.1.2.130.jar with languages []
+[04:38:38] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[04:38:39] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Applied Energistics 2 26.1.14-beta (ae2)
+		GuideME 26.1.17-beta (guideme)
+		Minecraft 26.1.2 (minecraft)
+		NeoForge 26.1.2.130 (neoforge)
+		Specialised Cells 1.4.0+26.1.2 (specialised_cells)
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Configured system mods: [minecraft, neoforge]
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Found system mod: minecraft
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.ModSorter/]: Found system mod: neoforge
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.ModSorter/LOADING]: Found 12 mod requirements (8 mandatory, 4 optional)
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.ModSorter/LOADING]: Found 0 mod requirements missing (0 mandatory, 0 optional)
+[04:38:39] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/root/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=CLIENT
+[04:38:39] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+[04:38:39] [main/DEBUG] [mixin/]: Adding mixin platform agents for container ContainerHandleVirtual(fml:18c85)
+[04:38:39] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(fml:18c85)
+[04:38:39] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ContainerHandleVirtual(fml:18c85)
+[04:38:39] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(fml:18c85)
+[04:38:39] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container ContainerHandleVirtual(fml:18c85)
+[04:38:39] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:39] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[04:38:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 2 implementations of IModLanguageLoader:
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.fml.javafmlmod.FMLJavaModLanguageProvider from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.fml.mclanguageprovider.MinecraftModLanguageProvider from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.LanguageProviderLoader/CORE]: Found language provider javafml, version 11.0
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.LanguageProviderLoader/CORE]: Found language provider minecraft, version 11.0
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in jar(mods/guideme-26.1.17-beta.jar)
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar)))
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformergenerated.cfg in composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar)))
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Adding Access Transformer META-INF/accesstransformer.cfg in jar(mods/appliedenergistics2-26.1.14-beta.jar)
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 4 implementations of ClassProcessor:
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.AccessTransformerService from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.enumextension.RuntimeEnumExtender from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.common.asm.SimpleProcessorsGroup from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	[built-in] net.neoforged.fml.loading.mixin.FMLMixinClassProcessor from /root/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/11.0.15/69ddd98736a6b095783523404d1af8992842722/loader-11.0.15.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: Found 1 implementations of ClassProcessorProvider:
+[04:38:39] [main/DEBUG] [ne.ne.fm.ut.ServiceLoaderUtil/CORE]: 	net.neoforged.neoforge.coremods.NeoForgeCoreMod from /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar
+[04:38:39] [main/DEBUG] [ne.ne.fm.lo.FMLLoader/]: Masking classpath elements: [/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/resources/main, /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/moddev/artifacts/minecraft-patched-26.1.2.130.jar, /root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar, /storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/classes/java/main]
+[04:38:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - ae2 (jar(mods/appliedenergistics2-26.1.14-beta.jar))
+ - guideme (jar(mods/guideme-26.1.17-beta.jar))
+ - minecraft (composite(filtered(jar(/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/moddev/artifacts/minecraft-patched-26.1.2.130.jar)), filtered(jar(/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/moddev/artifacts/minecraft-patched-26.1.2.130.jar))))
+ - mixinextras.neoforge (jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - specialised_cells (composite(folder(/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/classes/java/main), folder(/storage/emulated/0/模组/Specialised Cells/port-26.1.2-neoforge/build/resources/main)))
+[04:38:39] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 88ms
+[04:38:39] [main/DEBUG] [mixin/]: Compatibility level JAVA_11 specified by guideme.mixins.json is lower than the default level supported by the current mixin service (JAVA_21).
+[04:38:39] [main/DEBUG] [mixin/]: Compatibility level JAVA_11 specified by guideme.optional.mixins.json is lower than the default level supported by the current mixin service (JAVA_21).
+[04:38:40] [main/DEBUG] [mixin/]: Compatibility level JAVA_11 specified by ae2.mixins.json is lower than the default level supported by the current mixin service (JAVA_21).
+[04:38:40] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:40] [main/DEBUG] [mixin/]: Adding agents for Mixin Container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Adding mixin platform agents for container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Adding agents for Mixin Container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Adding mixin platform agents for container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: MixinPlatformAgentDefault accepted container composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Registering mixin config: mixinextras.init.mixins.json source=composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Registering mixin config: mixinextras.init.mixins.json source=composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)
+[04:38:40] [main/DEBUG] [mixin/]: inject() running with 3 agents
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(fml:18c85)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > net.neoforged.neoforge-coremods-26.1.2.130.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:composite(filtered(jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar))) > jar(/root/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.1.2.130/2034b9c8374dc350601bb7f482f38aaad5dffe95/neoforge-26.1.2.130-universal.jar > mixinextras-neoforge-0.5.5.jar)]
+[04:38:40] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+[04:38:40] [main/DEBUG] [mixin/]: Selecting config guideme.mixins.json
+[04:38:40] [main/DEBUG] [mixin/]: Selecting config guideme.optional.mixins.json
+[04:38:40] [main/DEBUG] [mixin/]: Selecting config neoforge.mixins.json
+[04:38:40] [main/DEBUG] [mixin/]: Selecting config ae2.mixins.json
+[04:38:40] [main/DEBUG] [mixin/]: Selecting config mixinextras.init.mixins.json
+[04:38:40] [main/DEBUG] [MixinExtras|Service/]: com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Preparing guideme.mixins.json (0)
+[04:38:40] [main/DEBUG] [mixin/]: Preparing guideme.optional.mixins.json (1)
+[04:38:40] [main/DEBUG] [mixin/]: Preparing neoforge.mixins.json (2)
+[04:38:40] [main/DEBUG] [mixin/]: Preparing ae2.mixins.json (14)
+[04:38:40] [main/DEBUG] [mixin/]: Preparing mixinextras.init.mixins.json (0)
+[04:38:40] [main/DEBUG] [mixin/]: Prepared 16 mixins in 0.590 sec (36.9ms avg) (0ms load, 0ms transform, 0ms plugin)
+[04:38:40] [main/DEBUG] [io.ne.ut.in.lo.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[04:38:40] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[04:38:40] [main/DEBUG] [io.ne.ut.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[04:38:40] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[04:38:40] [main/DEBUG] [mixin/]: Mixing MappedRegistryAccessor from neoforge.mixins.json into net.minecraft.core.MappedRegistry
+[04:38:40] [main/DEBUG] [mixin/]: neoforge.mixins.json:MappedRegistryAccessor from mod neoforge: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[04:38:41] [main/DEBUG] [mixin/]: Mixing ItemEntityMixin from ae2.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:41] [main/DEBUG] [mixin/]: Renaming synthetic method lambda$handleEntityTransform$0(Lnet/minecraft/world/level/material/FluidState;Lappeng/recipes/transform/TransformCircumstance;)Z to md5dd0f9$ae2$lambda$handleEntityTransform$0$0 in ae2.mixins.json:ItemEntityMixin from mod ae2
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleExplosion(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[04:38:41] [main/DEBUG] [mixin/]: ae2.mixins.json:ItemEntityMixin from mod ae2->@Inject::handleEntityTransform(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[04:38:42] [main/DEBUG] [mixin/]: Mixing BlockEntityTypeAccessor from neoforge.mixins.json into net.minecraft.world.level.block.entity.BlockEntityType
+[04:38:42] [main/DEBUG] [mixin/]: neoforge.mixins.json:BlockEntityTypeAccessor from mod neoforge: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[04:38:42] [main/DEBUG] [mixin/]: Mixing AnvilMenuMixin from ae2.mixins.json into net.minecraft.world.inventory.AnvilMenu
+[04:38:42] [main/DEBUG] [mixin/]: ae2.mixins.json:AnvilMenuMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:43] [main/DEBUG] [mixin/]: Mixing tests.TestInstanceBlockEntityMixin from ae2.mixins.json into net.minecraft.world.level.block.entity.TestInstanceBlockEntity
+[04:38:43] [main/DEBUG] [mixin/]: ae2.mixins.json:tests.TestInstanceBlockEntityMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:43] [main/DEBUG] [mixin/]: ae2.mixins.json:tests.TestInstanceBlockEntityMixin from mod ae2->@Inject::placeStructure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[04:38:43] [main/DEBUG] [mixin/]: ae2.mixins.json:tests.TestInstanceBlockEntityMixin from mod ae2->@Inject::placeStructure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[04:38:43] [main/DEBUG] [mixin/]: ae2.mixins.json:tests.TestInstanceBlockEntityMixin from mod ae2->@Inject::placeStructure(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[04:38:47] [main/INFO] [ne.ne.ne.da.lo.DatagenModLoader/]: Initializing Data Gatherer for mods [specialised_cells]
+[04:38:47] [main/DEBUG] [ne.ne.fm.ModWorkManager/LOADING]: Using 8 threads for parallel mod-loading
+[04:38:47] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for guideme with entrypoints [guideme.internal.GuideME, guideme.internal.GuideMEClient]
+[04:38:47] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for neoforge with entrypoints [net.neoforged.neoforge.common.NeoForgeMod, net.neoforged.neoforge.common.OnlyInWarningsHandler, net.neoforged.neoforge.internal.LogoFileWarningsHandler, net.neoforged.neoforge.client.ClientNeoForgeMod, net.neoforged.neoforge.client.internal.ModDisplayInfoDescriptionWarningsHandler]
+[04:38:47] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for ae2 with entrypoints [appeng.client.AppEngClient]
+[04:38:47] [main/DEBUG] [ne.ne.fm.ja.FMLModContainer/LOADING]: Creating FMLModContainer instance for specialised_cells with entrypoints [com.adeahejshshsh.specialisedcells.SpecialisedCells]
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: Mixing client.WrappedGenericStackTooltipModIdMixin from ae2.mixins.json into net.minecraft.client.gui.screens.Screen
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:client.WrappedGenericStackTooltipModIdMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:client.WrappedGenericStackTooltipModIdMixin from mod ae2->@Inject::getTooltipFromItem(Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/item/ItemStack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[04:38:47] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.1.2.130, for MC 26.1.2
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-server.toml for neoforge tracking
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-common.toml for neoforge tracking
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file ae2-client.toml for ae2 tracking
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file ae2-common.toml for ae2 tracking
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: Mixing spatial.MinecraftServerMixin from ae2.mixins.json into net.minecraft.server.MinecraftServer
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:spatial.MinecraftServerMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:spatial.MinecraftServerMixin from mod ae2->@Inject::injectSpatialLevel(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:spatial.MinecraftServerMixin from mod ae2->@Inject::injectSpatialLevel(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:spatial.MinecraftServerMixin from mod ae2->@Inject::injectSpatialLevel(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: Mixing LuceneVectorizationMixin from guideme.optional.mixins.json into guideme.internal.shaded.lucene.internal.vectorization.VectorizationProvider
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: guideme.optional.mixins.json:LuceneVectorizationMixin from mod guideme: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: guideme.optional.mixins.json:LuceneVectorizationMixin from mod guideme->@Inject::lookup(ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[04:38:47] [modloading-worker-0/WARN] [ne.ne.ne.in.LogoFileWarningsHandler/]: Mod guideme uses the deprecated `logoFile` property; change to `bannerFile` and/or (for square icons) `iconFile`
+[04:38:47] [modloading-worker-0/WARN] [ne.ne.ne.in.LogoFileWarningsHandler/]: Mod ae2 uses the deprecated `logoFile` property; change to `bannerFile` and/or (for square icons) `iconFile`
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file neoforge-client.toml for neoforge tracking
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for neoforge
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.attachment.AttachmentInternals for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.co.ConfigTracker/CONFIG]: Config file guideme.toml for guideme tracking
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentInternals.onLivingConvert(net.neoforged.neoforge.event.entity.living.LivingConversionEvent$Post) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentInternals.onPlayerClone(net.neoforged.neoforge.event.entity.player.PlayerEvent$Clone) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.attachment.AttachmentSync for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for guideme
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.attachment.AttachmentSync.onChunkSent(net.neoforged.neoforge.event.level.ChunkWatchEvent$Sent) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onExtractLevelRenderState(net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onRenderLevelStage(net.neoforged.neoforge.client.event.RenderLevelStageEvent$AfterOpaqueFeatures) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.BlockEntityRenderBoundsDebugRenderer.onRegisterClientCommands(net.neoforged.neoforge.client.event.RegisterClientCommandsEvent) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.NeoForgeRenderPipelines for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method static void net.neoforged.neoforge.client.NeoForgeRenderPipelines.registerPipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent) to the event bus of mod neoforge
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.internal.ModDisplayInfoDescriptionWarningsHandler for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.client.internal.ModDisplayInfoDescriptionWarningsHandler.onResourceLoadFinished(net.neoforged.neoforge.client.event.ClientResourceLoadFinishedEvent) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.client.network.ClientPayloadHandler for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: Mixing client.PickColorMixin from ae2.mixins.json into net.minecraft.client.Minecraft
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:client.PickColorMixin from mod ae2: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_11 supports class version 55)
+[04:38:47] [modloading-worker-0/DEBUG] [mixin/]: ae2.mixins.json:client.PickColorMixin from mod ae2->@Inject::pickColor(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.client.network.ClientPayloadHandler.register(net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent) to the event bus of mod neoforge
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.common.MonsterRoomHooks for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.common.MonsterRoomHooks.onDataMapsUpdated(net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.model.data.ModelDataManager for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void net.neoforged.neoforge.model.data.ModelDataManager.onChunkUnload(net.neoforged.neoforge.event.level.ChunkEvent$Unload) to the game event bus
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.ConfigurationInitialization for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.ConfigurationInitialization.configureModdedClient(net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent) to the event bus of mod neoforge
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.NetworkInitialization for @SubscribeEvent-annotated methods
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.NetworkInitialization.register(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod neoforge
+[04:38:47] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class net.neoforged.neoforge.network.filters.GenericPacketSplitter for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: Java version: 25
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: -Dio.netty.noUnsafe: false
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: sun.misc.Unsafe base methods: all available
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Buffer.address: available
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: direct buffer constructor: unavailable: Reflective setAccessible(true) disabled
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable: symbolic reference class is not accessible: class jdk.internal.misc.Unsafe, from class io.netty.util.internal.PlatformDependent0 (unnamed module @4c6e276e)
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: sun.misc.Unsafe: available
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.tmpdir: /tmp (java.io.tmpdir)
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.noPreferDirect: false
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.PlatformDependent/]: -Dio.netty.jfr.enabled: true
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@53dd5b2c
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.AdaptiveByteBufAllocator/]: -Dio.netty.allocator.useCachedMagazinesForNonEventLoopThreads: false
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.batchFastThreadLocalOnly: true
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: adaptive
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[04:38:48] [modloading-worker-0/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method private static void net.neoforged.neoforge.network.filters.GenericPacketSplitter.register(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent) to the event bus of mod neoforge
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for ae2
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class appeng.server.testplots.SpawnTestTools for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void appeng.server.testplots.SpawnTestTools.spawnWirelessTerminals(appeng.server.testplots.SpawnExtraGridTestTools) to the game event bus
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class appeng.datagen.AE2DataGenerators for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void appeng.datagen.AE2DataGenerators.onGatherData(net.neoforged.neoforge.data.event.GatherDataEvent$Client) to the event bus of mod ae2
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Attempting to inject @EventBusSubscriber classes into the eventbus for specialised_cells
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class com.adeahejshshsh.specialisedcells.items.ItemOreCell for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void com.adeahejshshsh.specialisedcells.items.ItemOreCell.tagsUpdate(net.neoforged.neoforge.event.TagsUpdatedEvent) to the game event bus
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class com.adeahejshshsh.specialisedcells.datagen.SCDataGenerator for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void com.adeahejshshsh.specialisedcells.datagen.SCDataGenerator.onGatherData(net.neoforged.neoforge.data.event.GatherDataEvent$Client) to the event bus of mod specialised_cells
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class com.adeahejshshsh.specialisedcells.SpecialisedCells$ClientModEvents for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void com.adeahejshshsh.specialisedcells.SpecialisedCells$ClientModEvents.onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent) to the event bus of mod specialised_cells
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Scanning class com.adeahejshshsh.specialisedcells.selftest.SelfTest for @SubscribeEvent-annotated methods
+[04:38:48] [modloading-worker-0/DEBUG] [ne.ne.fm.ja.AutomaticEventSubscriber/LOADING]: Subscribing method public static void com.adeahejshshsh.specialisedcells.selftest.SelfTest.onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent) to the game event bus
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: Starting provider: vanilla/Tags for minecraft:block mod id specialised_cells
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: vanilla/Tags for minecraft:block mod id specialised_cells finished after 4 ms
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: Starting provider: vanilla/Tags for minecraft:item mod id specialised_cells
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: vanilla/Tags for minecraft:item mod id specialised_cells finished after 33 ms
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: Starting provider: vanilla/Languages: en_us for mod: specialised_cells
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: vanilla/Languages: en_us for mod: specialised_cells finished after 33 ms
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: Starting provider: vanilla/Specialised Cells Recipes
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: vanilla/Specialised Cells Recipes finished after 160 ms
+[04:38:49] [main/INFO] [minecraft/DataGenerator]: All providers took: 236 ms
+[04:38:50] [main/INFO] [minecraft/HashCache]: Caching: total files: 30, old count: 0, new count: 30, removed stale: 0, written: 30
+[04:38:50] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 29dfd199
+[04:38:50] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+
+[Incubating] Problems report is available at: file:///storage/emulated/0/%E6%A8%A1%E7%BB%84/Specialised%20Cells/port-26.1.2-neoforge/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 27s
+6 actionable tasks: 3 executed, 3 up-to-date
+EXIT=0

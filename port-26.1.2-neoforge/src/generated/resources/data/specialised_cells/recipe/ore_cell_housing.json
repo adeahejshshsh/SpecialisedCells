@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "ae2:item_cell_housing",
+    "#c:raw_materials"
+  ],
+  "result": {
+    "id": "specialised_cells:ore_cell_housing"
+  }
+}

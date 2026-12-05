@@ -1,0 +1,32 @@
+{
+  "values": [
+    "#c:armors",
+    "#c:tools",
+    "minecraft:leather_horse_armor",
+    "minecraft:iron_horse_armor",
+    "minecraft:golden_horse_armor",
+    "minecraft:diamond_horse_armor",
+    "minecraft:elytra",
+    "minecraft:carrot_on_a_stick",
+    "minecraft:warped_fungus_on_a_stick",
+    "minecraft:flint_and_steel",
+    "ae2:entropy_manipulator",
+    "ae2:charged_staff",
+    {
+      "id": "#c:tools/paxels",
+      "required": false
+    },
+    {
+      "id": "#c:tools/wrench",
+      "required": false
+    },
+    {
+      "id": "#c:wrenches",
+      "required": false
+    },
+    {
+      "id": "#ae2:knife",
+      "required": false
+    }
+  ]
+}

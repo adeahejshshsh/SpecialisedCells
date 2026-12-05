@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "specialised_cells:item/armory_cell_housing"
+  }
+}

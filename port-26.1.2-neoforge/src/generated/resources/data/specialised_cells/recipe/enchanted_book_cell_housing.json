@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:book",
+    "H": "ae2:item_cell_housing"
+  },
+  "pattern": [
+    " B ",
+    "BHB",
+    " B "
+  ],
+  "result": {
+    "id": "specialised_cells:enchanted_book_cell_housing"
+  }
+}
