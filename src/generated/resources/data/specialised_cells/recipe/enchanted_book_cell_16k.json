@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "specialised_cells:enchanted_book_cell_housing"
+    },
+    {
+      "item": "ae2:cell_component_16k"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "specialised_cells:enchanted_book_cell_16k"
+  }
+}
