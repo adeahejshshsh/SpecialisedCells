@@ -26,7 +26,7 @@ public class ItemTagWrapper extends Item {
     public Component getName(ItemStack stack) {
         String tagName = getTagString(stack);
         if (!tagName.isBlank()) {
-            return Component.literal(tagName);
+            return Component.translatable("item.specialised_cells.tag_wrapper", tagName);
         }
         return SCLang.InvalidTag.component();
     }

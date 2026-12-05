@@ -52,7 +52,7 @@ public class SCItems {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPECIALISED_CELLS_TAB = SpecialisedCells.CREATIVE_MODE_TABS.register("specialised_cells", () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> ARMORY_CELL_1K.get().getDefaultInstance())
-            .title(Component.literal("Specialised Cells"))
+            .title(Component.translatable("itemGroup.specialised_cells"))
             .displayItems((parameters, output) -> {
                 for (DeferredHolder<Item, ? extends Item> entry : ITEMS.getEntries()) {
                     if (entry == TAG_WRAPPER) {

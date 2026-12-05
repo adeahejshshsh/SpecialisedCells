@@ -20,6 +20,7 @@ public class SCDataGenerator {
         gen.addProvider(event.includeServer(), new SCItemTagsGenerator(output, event.getLookupProvider(),
                 blockTagsProvider.contentsGetter(), event.getExistingFileHelper()));
         gen.addProvider(event.includeClient(), new SCLangProvider(output));
+        gen.addProvider(event.includeClient(), new SCLangProviderZh(output));
         gen.addProvider(event.includeServer(), new SCRecipeProvider(output, event.getLookupProvider()));
     }
 
