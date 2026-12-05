@@ -21,6 +21,7 @@ public class SCDataGenerator {
         pack.addProvider(output -> new SCBlockTagsProvider(output, registries));
         pack.addProvider(output -> new SCItemTagsGenerator(output, registries));
         pack.addProvider(SCLangProvider::new);
+        pack.addProvider(SCLangProviderZh::new);
         pack.addProvider(output -> new SCRecipeProvider.Runner(output, registries));
     }
 }

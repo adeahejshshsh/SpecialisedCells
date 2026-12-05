@@ -12,6 +12,8 @@
   "item.specialised_cells.ore_cell_4k": "4k ME Ore Cell",
   "item.specialised_cells.ore_cell_64k": "64k ME Ore Cell",
   "item.specialised_cells.ore_cell_housing": "Ore Cell Housing",
+  "item.specialised_cells.tag_wrapper": "Tag: %s",
+  "itemGroup.specialised_cells": "Specialised Cells",
   "specialised_cells.InvalidTag": "Invalid or missing Tag",
   "specialised_cells.OnlyEmptyCellsCanBeDisassembled": "Only empty storage cells can be disassembled."
 }

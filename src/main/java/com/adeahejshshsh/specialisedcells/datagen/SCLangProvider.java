@@ -29,6 +29,9 @@ public class SCLangProvider extends LanguageProvider {
         addItem(SCItems.ENCHANTED_BOOK_CELL_4K, "4k ME Enchanted Book Cell");
         addItem(SCItems.ENCHANTED_BOOK_CELL_16K, "16k ME Enchanted Book Cell");
 
+        add("itemGroup.specialised_cells", "Specialised Cells");
+        add("item.specialised_cells.tag_wrapper", "Tag: %s");
+
         add(SCLang.OnlyEmptyCellsCanBeDisassembled, "Only empty storage cells can be disassembled.");
         add(SCLang.InvalidTag, "Invalid or missing Tag");
     }
