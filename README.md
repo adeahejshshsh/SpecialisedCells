@@ -10,8 +10,9 @@
 ## 署名与许可
 
 - 原作者：**Thiakil**（原模组代码与美术资源，MIT License，见 `LICENSE.txt`）
+- 本项目是 [thiakil/SpecialisedCells](https://github.com/thiakil/SpecialisedCells) 的**衍生作品**（MIT），原始版权归 **Thiakil**；改动部分版权归 adeahejshshsh
 - 26.1.2 移植：**adeahejshshsh**
-- 许可证：**MIT**，完整文本见 `LICENSE.txt`，其中保留原作者版权声明
+- 许可证：**MIT**，完整文本见 `LICENSE.txt`（同时打包在 jar 的 `META-INF/LICENSE.txt`），其中保留原作者版权声明
 - Java 包名：`com.adeahejshshsh.specialisedcells`（模组 ID 仍为 `specialised_cells`）
 
 ## 目标环境
