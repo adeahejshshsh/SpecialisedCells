@@ -20,17 +20,22 @@ public class SCLangProviderZh extends LanguageProvider {
         addItem(SCItems.ARMORY_CELL_1K, "1k ME 军械元件");
         addItem(SCItems.ARMORY_CELL_4K, "4k ME 军械元件");
         addItem(SCItems.ARMORY_CELL_16K, "16k ME 军械元件");
+        addItem(SCItems.ARMORY_CELL_64K, "64k ME 军械元件");
+        addItem(SCItems.ARMORY_CELL_256K, "256k ME 军械元件");
 
         addItem(SCItems.ORE_CELL_HOUSING, "矿物元件外壳");
         addItem(SCItems.ORE_CELL_1K, "1k ME 矿物元件");
         addItem(SCItems.ORE_CELL_4K, "4k ME 矿物元件");
         addItem(SCItems.ORE_CELL_16K, "16k ME 矿物元件");
         addItem(SCItems.ORE_CELL_64K, "64k ME 矿物元件");
+        addItem(SCItems.ORE_CELL_256K, "256k ME 矿物元件");
 
         addItem(SCItems.ENCHANTED_BOOK_CELL_HOUSING, "附魔书元件外壳");
         addItem(SCItems.ENCHANTED_BOOK_CELL_1K, "1k ME 附魔书元件");
         addItem(SCItems.ENCHANTED_BOOK_CELL_4K, "4k ME 附魔书元件");
         addItem(SCItems.ENCHANTED_BOOK_CELL_16K, "16k ME 附魔书元件");
+        addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME 附魔书元件");
+        addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME 附魔书元件");
 
         add("itemGroup.specialised_cells", "专用存储元件");
         add("item.specialised_cells.tag_wrapper", "标签：%s");

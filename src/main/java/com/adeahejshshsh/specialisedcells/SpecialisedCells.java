@@ -58,8 +58,11 @@ public class SpecialisedCells {
         String storageCellGroup = GuiText.StorageCells.getTranslationKey();
         var itemCells = List.of(
                 SCItems.ARMORY_CELL_1K, SCItems.ARMORY_CELL_4K, SCItems.ARMORY_CELL_16K,
+                SCItems.ARMORY_CELL_64K, SCItems.ARMORY_CELL_256K,
                 SCItems.ORE_CELL_1K, SCItems.ORE_CELL_4K, SCItems.ORE_CELL_16K, SCItems.ORE_CELL_64K,
-                SCItems.ENCHANTED_BOOK_CELL_1K, SCItems.ENCHANTED_BOOK_CELL_4K, SCItems.ENCHANTED_BOOK_CELL_16K
+                SCItems.ORE_CELL_256K,
+                SCItems.ENCHANTED_BOOK_CELL_1K, SCItems.ENCHANTED_BOOK_CELL_4K, SCItems.ENCHANTED_BOOK_CELL_16K,
+                SCItems.ENCHANTED_BOOK_CELL_64K, SCItems.ENCHANTED_BOOK_CELL_256K
         );
         for (var itemCell : itemCells) {
             Item cellItem = itemCell.get();

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "specialised_cells:armory_cell_housing",
+    "ae2:cell_component_256k"
+  ],
+  "result": {
+    "id": "specialised_cells:armory_cell_256k"
+  }
+}

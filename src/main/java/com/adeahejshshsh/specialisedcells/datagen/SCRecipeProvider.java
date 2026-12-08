@@ -68,6 +68,11 @@ public class SCRecipeProvider extends RecipeProvider {
         cellRecipe(SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_4K, SCItems.ORE_CELL_4K.get(), hasHousingName, ae2CellHousing);
         cellRecipe(SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_16K, SCItems.ORE_CELL_16K.get(), hasHousingName, ae2CellHousing);
         cellRecipe(SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ORE_CELL_64K.get(), hasHousingName, ae2CellHousing);
+        cellRecipe(SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ARMORY_CELL_64K.get(), hasHousingName, ae2CellHousing);
+        cellRecipe(SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ARMORY_CELL_256K.get(), hasHousingName, ae2CellHousing);
+        cellRecipe(SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ENCHANTED_BOOK_CELL_64K.get(), hasHousingName, ae2CellHousing);
+        cellRecipe(SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ENCHANTED_BOOK_CELL_256K.get(), hasHousingName, ae2CellHousing);
+        cellRecipe(SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ORE_CELL_256K.get(), hasHousingName, ae2CellHousing);
     }
 
     private void cellRecipe(Item housing, net.minecraft.resources.Identifier componentId, Item result,

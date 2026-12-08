@@ -112,6 +112,31 @@ public final class SelfTest {
                     IActionSource.empty());
             check("config_accepts_whitelisted", ironAccepted == 8, "inserted=" + ironAccepted, failures);
             check("config_rejects_others", goldRejected == 0, "inserted=" + goldRejected, failures);
+
+            // ---- 6. 新档位 64k / 256k：容量与写入 ----
+            SpecialisedCellInventory ore256 = requireCell(new ItemStack(SCItems.ORE_CELL_256K.get()));
+            check("ore_cell_256k_capacity", ore256.getTotalBytes() == 256 * 1024,
+                    "bytes=" + ore256.getTotalBytes(), failures);
+            long bigInsert = ore256.insert(AEItemKey.of(Items.DIAMOND_ORE), 10_000, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("ore_cell_256k_insert", bigInsert == 10_000, "inserted=" + bigInsert, failures);
+
+            SpecialisedCellInventory armory64 = requireCell(new ItemStack(SCItems.ARMORY_CELL_64K.get()));
+            check("armory_cell_64k_capacity", armory64.getTotalBytes() == 64 * 1024,
+                    "bytes=" + armory64.getTotalBytes(), failures);
+            SpecialisedCellInventory armory256 = requireCell(new ItemStack(SCItems.ARMORY_CELL_256K.get()));
+            check("armory_cell_256k_capacity", armory256.getTotalBytes() == 256 * 1024,
+                    "bytes=" + armory256.getTotalBytes(), failures);
+            long swordIn256 = armory256.insert(AEItemKey.of(Items.DIAMOND_SWORD), 5, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("armory_cell_256k_insert", swordIn256 == 5, "inserted=" + swordIn256, failures);
+
+            SpecialisedCellInventory book64 = requireCell(new ItemStack(SCItems.ENCHANTED_BOOK_CELL_64K.get()));
+            check("book_cell_64k_capacity", book64.getTotalBytes() == 64 * 1024,
+                    "bytes=" + book64.getTotalBytes(), failures);
+            SpecialisedCellInventory book256 = requireCell(new ItemStack(SCItems.ENCHANTED_BOOK_CELL_256K.get()));
+            check("book_cell_256k_capacity", book256.getTotalBytes() == 256 * 1024,
+                    "bytes=" + book256.getTotalBytes(), failures);
         } catch (Throwable t) {
             failures.add("exception: " + t);
             SpecialisedCells.LOGGER.error("SELFTEST exception", t);
