@@ -16,26 +16,26 @@ public class SCLangProviderZh extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        addItem(SCItems.ARMORY_CELL_HOUSING, "军械元件外壳");
-        addItem(SCItems.ARMORY_CELL_1K, "1k ME 军械元件");
-        addItem(SCItems.ARMORY_CELL_4K, "4k ME 军械元件");
-        addItem(SCItems.ARMORY_CELL_16K, "16k ME 军械元件");
-        addItem(SCItems.ARMORY_CELL_64K, "64k ME 军械元件");
-        addItem(SCItems.ARMORY_CELL_256K, "256k ME 军械元件");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_housing", "军械元件外壳");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_1k", "1k ME 军械元件");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_4k", "4k ME 军械元件");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_16k", "16k ME 军械元件");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_64k", "64k ME 军械元件");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_256k", "256k ME 军械元件");
 
-        addItem(SCItems.ORE_CELL_HOUSING, "矿物元件外壳");
-        addItem(SCItems.ORE_CELL_1K, "1k ME 矿物元件");
-        addItem(SCItems.ORE_CELL_4K, "4k ME 矿物元件");
-        addItem(SCItems.ORE_CELL_16K, "16k ME 矿物元件");
-        addItem(SCItems.ORE_CELL_64K, "64k ME 矿物元件");
-        addItem(SCItems.ORE_CELL_256K, "256k ME 矿物元件");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_housing", "矿物元件外壳");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_1k", "1k ME 矿物元件");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_4k", "4k ME 矿物元件");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_16k", "16k ME 矿物元件");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_64k", "64k ME 矿物元件");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_256k", "256k ME 矿物元件");
 
-        addItem(SCItems.ENCHANTED_BOOK_CELL_HOUSING, "附魔书元件外壳");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_1K, "1k ME 附魔书元件");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_4K, "4k ME 附魔书元件");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_16K, "16k ME 附魔书元件");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME 附魔书元件");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME 附魔书元件");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_housing", "附魔书元件外壳");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_1k", "1k ME 附魔书元件");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_4k", "4k ME 附魔书元件");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_16k", "16k ME 附魔书元件");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_64k", "64k ME 附魔书元件");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_256k", "256k ME 附魔书元件");
 
 
         for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {

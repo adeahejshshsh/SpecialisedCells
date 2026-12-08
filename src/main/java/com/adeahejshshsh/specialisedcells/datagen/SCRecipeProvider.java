@@ -32,7 +32,7 @@ public class SCRecipeProvider extends RecipeProvider {
         Item AE2_CELL_HOUSING = BuiltInRegistries.ITEM.getOptional(AEItemIds.ITEM_CELL_HOUSING).orElseThrow();
         String hasHousingName = getHasName(AE2_CELL_HOUSING);
         Criterion<InventoryChangeTrigger.TriggerInstance> hasHousing = has(AE2_CELL_HOUSING);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SCItems.ARMORY_CELL_HOUSING.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, cell("armory_cell_housing"))
                 .define('H', AE2_CELL_HOUSING)
                 .define('T', Items.GOLDEN_HELMET)
                 .define('L', Items.GOLDEN_PICKAXE)
@@ -44,7 +44,7 @@ public class SCRecipeProvider extends RecipeProvider {
                 .unlockedBy(hasHousingName, hasHousing)
                 .save(pWriter, id("armory_cell_housing"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, cell("enchanted_book_cell_housing"))
                 .define('H', AE2_CELL_HOUSING)
                 .define('B', Items.BOOK)
                 .pattern(" B ")
@@ -53,29 +53,29 @@ public class SCRecipeProvider extends RecipeProvider {
                 .unlockedBy(hasHousingName, hasHousing)
                 .save(pWriter, id("enchanted_book_cell_housing"));
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, SCItems.ORE_CELL_HOUSING.get())
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, cell("ore_cell_housing"))
                 .requires(AE2_CELL_HOUSING)
                 .requires(Tags.Items.RAW_MATERIALS)
                 .unlockedBy(hasHousingName, hasHousing)
                 .save(pWriter, id("ore_cell_housing"));
 
-        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_1K, SCItems.ARMORY_CELL_1K.get(), "armory_cell_1k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_4K, SCItems.ARMORY_CELL_4K.get(), "armory_cell_4k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_16K, SCItems.ARMORY_CELL_16K.get(), "armory_cell_16k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("armory_cell_housing"), AEItemIds.CELL_COMPONENT_1K, cell("armory_cell_1k"), "armory_cell_1k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("armory_cell_housing"), AEItemIds.CELL_COMPONENT_4K, cell("armory_cell_4k"), "armory_cell_4k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("armory_cell_housing"), AEItemIds.CELL_COMPONENT_16K, cell("armory_cell_16k"), "armory_cell_16k", hasHousingName, hasHousing);
 
-        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_1K, SCItems.ENCHANTED_BOOK_CELL_1K.get(), "enchanted_book_cell_1k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_4K, SCItems.ENCHANTED_BOOK_CELL_4K.get(), "enchanted_book_cell_4k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_16K, SCItems.ENCHANTED_BOOK_CELL_16K.get(), "enchanted_book_cell_16k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("enchanted_book_cell_housing"), AEItemIds.CELL_COMPONENT_1K, cell("enchanted_book_cell_1k"), "enchanted_book_cell_1k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("enchanted_book_cell_housing"), AEItemIds.CELL_COMPONENT_4K, cell("enchanted_book_cell_4k"), "enchanted_book_cell_4k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("enchanted_book_cell_housing"), AEItemIds.CELL_COMPONENT_16K, cell("enchanted_book_cell_16k"), "enchanted_book_cell_16k", hasHousingName, hasHousing);
 
-        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_1K, SCItems.ORE_CELL_1K.get(), "ore_cell_1k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_4K, SCItems.ORE_CELL_4K.get(), "ore_cell_4k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_16K, SCItems.ORE_CELL_16K.get(), "ore_cell_16k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ORE_CELL_64K.get(), "ore_cell_64k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ARMORY_CELL_64K.get(), "armory_cell_64k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ARMORY_CELL_256K.get(), "armory_cell_256k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ENCHANTED_BOOK_CELL_64K.get(), "enchanted_book_cell_64k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ENCHANTED_BOOK_CELL_256K.get(), "enchanted_book_cell_256k", hasHousingName, hasHousing);
-        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ORE_CELL_256K.get(), "ore_cell_256k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("ore_cell_housing"), AEItemIds.CELL_COMPONENT_1K, cell("ore_cell_1k"), "ore_cell_1k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("ore_cell_housing"), AEItemIds.CELL_COMPONENT_4K, cell("ore_cell_4k"), "ore_cell_4k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("ore_cell_housing"), AEItemIds.CELL_COMPONENT_16K, cell("ore_cell_16k"), "ore_cell_16k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("ore_cell_housing"), AEItemIds.CELL_COMPONENT_64K, cell("ore_cell_64k"), "ore_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("armory_cell_housing"), AEItemIds.CELL_COMPONENT_64K, cell("armory_cell_64k"), "armory_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("armory_cell_housing"), AEItemIds.CELL_COMPONENT_256K, cell("armory_cell_256k"), "armory_cell_256k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("enchanted_book_cell_housing"), AEItemIds.CELL_COMPONENT_64K, cell("enchanted_book_cell_64k"), "enchanted_book_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("enchanted_book_cell_housing"), AEItemIds.CELL_COMPONENT_256K, cell("enchanted_book_cell_256k"), "enchanted_book_cell_256k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, cell("ore_cell_housing"), AEItemIds.CELL_COMPONENT_256K, cell("ore_cell_256k"), "ore_cell_256k", hasHousingName, hasHousing);
     }
 
     private void cellRecipe(RecipeOutput writer, Item housing, ResourceLocation componentId, Item result, String name,
@@ -85,6 +85,11 @@ public class SCRecipeProvider extends RecipeProvider {
                 .requires(BuiltInRegistries.ITEM.getOptional(componentId).orElseThrow())
                 .unlockedBy(hasName, hasCriterion)
                 .save(writer, id(name));
+    }
+
+    /** 按 id 取本模组的物品（数据生成阶段一定已注册） */
+    private static Item cell(String path) {
+        return BuiltInRegistries.ITEM.getOptional(id(path)).orElseThrow(() -> new IllegalStateException("missing item " + path));
     }
 
     static ResourceLocation id(String name) {

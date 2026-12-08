@@ -52,7 +52,7 @@ public final class SelfTest {
                     .getOrThrow(Enchantments.UNBREAKING);
 
             // ---- 1. 矿物元件按标签过滤 ----
-            ItemStack oreCell = new ItemStack(SCItems.ORE_CELL_1K.get());
+            ItemStack oreCell = SCItems.stack("ore_cell_1k");
             SpecialisedCellInventory oreInv = requireCell(oreCell);
             long rejectedDirt = oreInv.insert(AEItemKey.of(Items.DIRT), 10, Actionable.MODULATE, IActionSource.empty());
             check("ore_cell_rejects_non_ore", rejectedDirt == 0, "inserted=" + rejectedDirt, failures);
@@ -76,7 +76,7 @@ public final class SelfTest {
                     "status=" + oreInv2.getStatus(), failures);
 
             // ---- 3. 军械元件只收工具/护甲 ----
-            ItemStack armoryCell = new ItemStack(SCItems.ARMORY_CELL_1K.get());
+            ItemStack armoryCell = SCItems.stack("armory_cell_1k");
             SpecialisedCellInventory armoryInv = requireCell(armoryCell);
             long sword = armoryInv.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1, Actionable.MODULATE,
                     IActionSource.empty());
@@ -86,7 +86,7 @@ public final class SelfTest {
             check("armory_cell_rejects_ore", stone == 0, "inserted=" + stone, failures);
 
             // ---- 4. 附魔书元件按附魔去重（同附魔不同等级算同一类型） ----
-            ItemStack bookCell = new ItemStack(SCItems.ENCHANTED_BOOK_CELL_1K.get());
+            ItemStack bookCell = SCItems.stack("enchanted_book_cell_1k");
             SpecialisedCellInventory bookInv = requireCell(bookCell);
             bookInv.insert(AEItemKey.of(book(sharpness, 1)), 1, Actionable.MODULATE, IActionSource.empty());
             bookInv.insert(AEItemKey.of(book(sharpness, 2)), 1, Actionable.MODULATE, IActionSource.empty());
@@ -102,7 +102,7 @@ public final class SelfTest {
             check("book_cell_rejects_non_book", dirtInBook == 0, "inserted=" + dirtInBook, failures);
 
             // ---- 5. 分区过滤（配置组）持久化 ----
-            ItemStack configCell = new ItemStack(SCItems.ORE_CELL_1K.get());
+            ItemStack configCell = SCItems.stack("ore_cell_1k");
             var configInv = ((com.adeahejshshsh.specialisedcells.cells.ISpecialisedCellType) configCell.getItem())
                     .getConfigInventory(configCell);
             configInv.setStack(0, new appeng.api.stacks.GenericStack(AEItemKey.of(Items.IRON_ORE), 1));
@@ -115,27 +115,27 @@ public final class SelfTest {
             check("config_rejects_others", goldRejected == 0, "inserted=" + goldRejected, failures);
 
             // ---- 6. 新档位 64k / 256k：容量与写入 ----
-            SpecialisedCellInventory ore256 = requireCell(new ItemStack(SCItems.ORE_CELL_256K.get()));
+            SpecialisedCellInventory ore256 = requireCell(SCItems.stack("ore_cell_256k"));
             check("ore_cell_256k_capacity", ore256.getTotalBytes() == 256 * 1024,
                     "bytes=" + ore256.getTotalBytes(), failures);
             long bigInsert = ore256.insert(AEItemKey.of(Items.DIAMOND_ORE), 10_000, Actionable.MODULATE,
                     IActionSource.empty());
             check("ore_cell_256k_insert", bigInsert == 10_000, "inserted=" + bigInsert, failures);
 
-            SpecialisedCellInventory armory64 = requireCell(new ItemStack(SCItems.ARMORY_CELL_64K.get()));
+            SpecialisedCellInventory armory64 = requireCell(SCItems.stack("armory_cell_64k"));
             check("armory_cell_64k_capacity", armory64.getTotalBytes() == 64 * 1024,
                     "bytes=" + armory64.getTotalBytes(), failures);
-            SpecialisedCellInventory armory256 = requireCell(new ItemStack(SCItems.ARMORY_CELL_256K.get()));
+            SpecialisedCellInventory armory256 = requireCell(SCItems.stack("armory_cell_256k"));
             check("armory_cell_256k_capacity", armory256.getTotalBytes() == 256 * 1024,
                     "bytes=" + armory256.getTotalBytes(), failures);
             long swordIn256 = armory256.insert(AEItemKey.of(Items.DIAMOND_SWORD), 5, Actionable.MODULATE,
                     IActionSource.empty());
             check("armory_cell_256k_insert", swordIn256 == 5, "inserted=" + swordIn256, failures);
 
-            SpecialisedCellInventory book64 = requireCell(new ItemStack(SCItems.ENCHANTED_BOOK_CELL_64K.get()));
+            SpecialisedCellInventory book64 = requireCell(SCItems.stack("enchanted_book_cell_64k"));
             check("book_cell_64k_capacity", book64.getTotalBytes() == 64 * 1024,
                     "bytes=" + book64.getTotalBytes(), failures);
-            SpecialisedCellInventory book256 = requireCell(new ItemStack(SCItems.ENCHANTED_BOOK_CELL_256K.get()));
+            SpecialisedCellInventory book256 = requireCell(SCItems.stack("enchanted_book_cell_256k"));
             check("book_cell_256k_capacity", book256.getTotalBytes() == 256 * 1024,
                     "bytes=" + book256.getTotalBytes(), failures);
 
@@ -155,7 +155,7 @@ public final class SelfTest {
 
             if (thingsLoaded) {
                 // 大类通用磁盘：本类物品不限种类，1 物品 = 1 字节
-                SpecialisedCellInventory armoryUni = requireCell(new ItemStack(SCItems.ARMORY_UNIVERSAL_DISK_1K.get()));
+                SpecialisedCellInventory armoryUni = requireCell(SCItems.stack("armory_universal_disk_1k"));
                 check("universal_no_type_cap", armoryUni.getTotalItemTypes() > 1000,
                         "types=" + armoryUni.getTotalItemTypes(), failures);
                 long swordFirst = armoryUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1000, Actionable.MODULATE,
@@ -174,7 +174,7 @@ public final class SelfTest {
             }
 
             if (megaLoaded) {
-                SpecialisedCellInventory megaOre = requireCell(new ItemStack(SCItems.ORE_CELL_256M.get()));
+                SpecialisedCellInventory megaOre = requireCell(SCItems.stack("ore_cell_256m"));
                 check("ore_cell_256m_capacity", megaOre.getTotalBytes() == 256L * 1024 * 1024,
                         "bytes=" + megaOre.getTotalBytes(), failures);
                 long megaInsert = megaOre.insert(AEItemKey.of(Items.DIAMOND_ORE), 1_000_000, Actionable.MODULATE,
