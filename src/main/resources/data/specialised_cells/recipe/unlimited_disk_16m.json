@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "megacells"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "specialised_cells:unlimited_disk_housing",
+    "megacells:cell_component_16m"
+  ],
+  "result": {
+    "id": "specialised_cells:unlimited_disk_16m"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "megacells"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "specialised_cells:armory_cell_housing",
+    "megacells:cell_component_1m"
+  ],
+  "result": {
+    "id": "specialised_cells:armory_cell_1m"
+  }
+}

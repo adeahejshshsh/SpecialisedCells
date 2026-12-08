@@ -39,6 +39,14 @@ public class SCLangProvider extends LanguageProvider {
             add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME Unlimited Disk");
         }
 
+        for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {
+            var mega_tier = tier.substring(0, tier.length() - 1).toUpperCase() + "M";
+            add("item." + SpecialisedCells.MODID + ".armory_cell_" + tier, mega_tier + " ME Armory Cell");
+            add("item." + SpecialisedCells.MODID + ".ore_cell_" + tier, mega_tier + " ME Ore Cell");
+            add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_" + tier, mega_tier + " ME Enchanted Book Cell");
+            add("item." + SpecialisedCells.MODID + ".unlimited_disk_" + tier, mega_tier + " ME Unlimited Disk");
+        }
+
         add("itemGroup.specialised_cells", "Specialised Cells");
         add("item.specialised_cells.tag_wrapper", "Tag: %s");
 
