@@ -42,6 +42,14 @@ public class SCLangProviderZh extends LanguageProvider {
             add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME 通用磁盘");
         }
 
+        for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {
+            var mega_tier = tier.substring(0, tier.length() - 1).toUpperCase() + "M";
+            add("item." + SpecialisedCells.MODID + ".armory_cell_" + tier, mega_tier + " ME 军械元件");
+            add("item." + SpecialisedCells.MODID + ".ore_cell_" + tier, mega_tier + " ME 矿物元件");
+            add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_" + tier, mega_tier + " ME 附魔书元件");
+            add("item." + SpecialisedCells.MODID + ".unlimited_disk_" + tier, mega_tier + " ME 通用磁盘");
+        }
+
         add("itemGroup.specialised_cells", "专用存储元件");
         add("item.specialised_cells.tag_wrapper", "标签：%s");
 

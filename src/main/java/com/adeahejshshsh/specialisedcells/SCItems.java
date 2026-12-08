@@ -28,12 +28,24 @@ public class SCItems {
     public static final ItemLike CELL_COMPONENT_64K = item(AEItemIds.CELL_COMPONENT_64K);
     public static final ItemLike CELL_COMPONENT_256K = item(AEItemIds.CELL_COMPONENT_256K);
 
+
+    public static final ItemLike MEGA_COMPONENT_1M = item(ResourceLocation.fromNamespaceAndPath("megacells", "cell_component_1m"));
+    public static final ItemLike MEGA_COMPONENT_4M = item(ResourceLocation.fromNamespaceAndPath("megacells", "cell_component_4m"));
+    public static final ItemLike MEGA_COMPONENT_16M = item(ResourceLocation.fromNamespaceAndPath("megacells", "cell_component_16m"));
+    public static final ItemLike MEGA_COMPONENT_64M = item(ResourceLocation.fromNamespaceAndPath("megacells", "cell_component_64m"));
+    public static final ItemLike MEGA_COMPONENT_256M = item(ResourceLocation.fromNamespaceAndPath("megacells", "cell_component_256m"));
+
     public static final DeferredItem<Item> ARMORY_CELL_HOUSING = ITEMS.register("armory_cell_housing", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ARMORY_CELL_1K = ITEMS.register("armory_cell_1k", () -> new ItemTagBasedCell(1.5, 16, 31, 1, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_1K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_4K = ITEMS.register("armory_cell_4k", () -> new ItemTagBasedCell(2, 32, 31, 4, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_4K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_16K = ITEMS.register("armory_cell_16k", () -> new ItemTagBasedCell(2.5, 48, 31, 16, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_16K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_64K = ITEMS.register("armory_cell_64k", () -> new ItemTagBasedCell(3.0, 64, 31, 64, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_64K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_256K = ITEMS.register("armory_cell_256k", () -> new ItemTagBasedCell(3.5, 80, 31, 256, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_256K, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_1M = ITEMS.register("armory_cell_1m", () -> new ItemTagBasedCell(3.0, 256, 31, 1024, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_1M, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_4M = ITEMS.register("armory_cell_4m", () -> new ItemTagBasedCell(3.5, 256, 31, 4096, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_4M, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_16M = ITEMS.register("armory_cell_16m", () -> new ItemTagBasedCell(4.0, 256, 31, 16384, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_16M, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_64M = ITEMS.register("armory_cell_64m", () -> new ItemTagBasedCell(4.5, 256, 31, 65536, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_64M, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_256M = ITEMS.register("armory_cell_256m", () -> new ItemTagBasedCell(5.0, 256, 31, 262144, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_256M, ARMORY_CELL_HOUSING));
 
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_HOUSING = ITEMS.register("enchanted_book_cell_housing", () -> new Item(new Item.Properties()) {
         @Override
@@ -46,6 +58,11 @@ public class SCItems {
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_16K = ITEMS.register("enchanted_book_cell_16k", () -> new ItemEnchantedBookCell(2.5, 48, 63, 16, CELL_COMPONENT_16K, ENCHANTED_BOOK_CELL_HOUSING));
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_64K = ITEMS.register("enchanted_book_cell_64k", () -> new ItemEnchantedBookCell(3.0, 64, 63, 64, CELL_COMPONENT_64K, ENCHANTED_BOOK_CELL_HOUSING));
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_256K = ITEMS.register("enchanted_book_cell_256k", () -> new ItemEnchantedBookCell(3.5, 80, 63, 256, CELL_COMPONENT_256K, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_1M = ITEMS.register("enchanted_book_cell_1m", () -> new ItemEnchantedBookCell(3.0, 256, 63, 1024, MEGA_COMPONENT_1M, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_4M = ITEMS.register("enchanted_book_cell_4m", () -> new ItemEnchantedBookCell(3.5, 256, 63, 4096, MEGA_COMPONENT_4M, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_16M = ITEMS.register("enchanted_book_cell_16m", () -> new ItemEnchantedBookCell(4.0, 256, 63, 16384, MEGA_COMPONENT_16M, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_64M = ITEMS.register("enchanted_book_cell_64m", () -> new ItemEnchantedBookCell(4.5, 256, 63, 65536, MEGA_COMPONENT_64M, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_256M = ITEMS.register("enchanted_book_cell_256m", () -> new ItemEnchantedBookCell(5.0, 256, 63, 262144, MEGA_COMPONENT_256M, ENCHANTED_BOOK_CELL_HOUSING));
 
     public static final DeferredItem<Item> ORE_CELL_HOUSING = ITEMS.register("ore_cell_housing", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ORE_CELL_1K = ITEMS.register("ore_cell_1k", () -> new ItemOreCell(1, 8, 63, 1, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_1K, ORE_CELL_HOUSING));
@@ -53,6 +70,11 @@ public class SCItems {
     public static final DeferredItem<Item> ORE_CELL_16K = ITEMS.register("ore_cell_16k", () -> new ItemOreCell(2, 64, 63, 16, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_16K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_64K = ITEMS.register("ore_cell_64k", () -> new ItemOreCell(2.5, 128, 63, 64, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_64K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_256K = ITEMS.register("ore_cell_256k", () -> new ItemOreCell(3.0, 256, 63, 256, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_256K, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_1M = ITEMS.register("ore_cell_1m", () -> new ItemOreCell(3.0, 256, 63, 1024, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_1M, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_4M = ITEMS.register("ore_cell_4m", () -> new ItemOreCell(3.5, 256, 63, 4096, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_4M, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_16M = ITEMS.register("ore_cell_16m", () -> new ItemOreCell(4.0, 256, 63, 16384, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_16M, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_64M = ITEMS.register("ore_cell_64m", () -> new ItemOreCell(4.5, 256, 63, 65536, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_64M, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_256M = ITEMS.register("ore_cell_256m", () -> new ItemOreCell(5.0, 256, 63, 262144, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_256M, ORE_CELL_HOUSING));
 
     public static final DeferredItem<Item> UNLIMITED_DISK_HOUSING = ITEMS.register("unlimited_disk_housing", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> UNLIMITED_DISK_1K = ITEMS.register("unlimited_disk_1k", () -> new ItemUnlimitedCell(1.5, 1, CELL_COMPONENT_1K, UNLIMITED_DISK_HOUSING));
@@ -60,6 +82,11 @@ public class SCItems {
     public static final DeferredItem<Item> UNLIMITED_DISK_16K = ITEMS.register("unlimited_disk_16k", () -> new ItemUnlimitedCell(2.5, 16, CELL_COMPONENT_16K, UNLIMITED_DISK_HOUSING));
     public static final DeferredItem<Item> UNLIMITED_DISK_64K = ITEMS.register("unlimited_disk_64k", () -> new ItemUnlimitedCell(3.0, 64, CELL_COMPONENT_64K, UNLIMITED_DISK_HOUSING));
     public static final DeferredItem<Item> UNLIMITED_DISK_256K = ITEMS.register("unlimited_disk_256k", () -> new ItemUnlimitedCell(3.5, 256, CELL_COMPONENT_256K, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_1M = ITEMS.register("unlimited_disk_1m", () -> new ItemUnlimitedCell(3.0, 1024, MEGA_COMPONENT_1M, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_4M = ITEMS.register("unlimited_disk_4m", () -> new ItemUnlimitedCell(3.5, 4096, MEGA_COMPONENT_4M, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_16M = ITEMS.register("unlimited_disk_16m", () -> new ItemUnlimitedCell(4.0, 16384, MEGA_COMPONENT_16M, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_64M = ITEMS.register("unlimited_disk_64m", () -> new ItemUnlimitedCell(4.5, 65536, MEGA_COMPONENT_64M, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_256M = ITEMS.register("unlimited_disk_256m", () -> new ItemUnlimitedCell(5.0, 262144, MEGA_COMPONENT_256M, UNLIMITED_DISK_HOUSING));
 
     public static final DeferredItem<ItemTagWrapper> TAG_WRAPPER = ITEMS.register("tag_wrapper", ItemTagWrapper::new);
 

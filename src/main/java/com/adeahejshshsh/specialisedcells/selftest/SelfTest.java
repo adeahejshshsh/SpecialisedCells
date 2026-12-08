@@ -152,6 +152,20 @@ public final class SelfTest {
                     "inserted=" + oreIntoUnlimited, failures);
             check("unlimited_multi_types", unlimited.getStoredItemTypes() == 2,
                     "types=" + unlimited.getStoredItemTypes(), failures);
+
+            // ---- 8. MEGA 档位（1M ~ 256M） ----
+            SpecialisedCellInventory megaOre = requireCell(new ItemStack(SCItems.ORE_CELL_256M.get()));
+            check("ore_cell_256m_capacity", megaOre.getTotalBytes() == 256L * 1024 * 1024,
+                    "bytes=" + megaOre.getTotalBytes(), failures);
+            long megaInsert = megaOre.insert(AEItemKey.of(Items.DIAMOND_ORE), 1_000_000, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("ore_cell_256m_insert", megaInsert == 1_000_000, "inserted=" + megaInsert, failures);
+            SpecialisedCellInventory megaDisk = requireCell(new ItemStack(SCItems.UNLIMITED_DISK_256M.get()));
+            check("unlimited_disk_256m_capacity", megaDisk.getTotalBytes() == 256L * 1024 * 1024,
+                    "bytes=" + megaDisk.getTotalBytes(), failures);
+            SpecialisedCellInventory megaArmory = requireCell(new ItemStack(SCItems.ARMORY_CELL_1M.get()));
+            check("armory_cell_1m_capacity", megaArmory.getTotalBytes() == 1024L * 1024,
+                    "bytes=" + megaArmory.getTotalBytes(), failures);
         } catch (Throwable t) {
             failures.add("exception: " + t);
             SpecialisedCells.LOGGER.error("SELFTEST exception", t);

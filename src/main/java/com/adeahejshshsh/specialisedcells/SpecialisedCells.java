@@ -9,6 +9,7 @@ import appeng.items.storage.BasicStorageCell;
 import com.mojang.logging.LogUtils;
 import com.adeahejshshsh.specialisedcells.cells.SpecialisedCellHandler;
 import com.adeahejshshsh.specialisedcells.items.ItemEnchantedBookCell;
+import com.adeahejshshsh.specialisedcells.items.ItemSpecialisedCell;
 import com.adeahejshshsh.specialisedcells.storage.StorageManager;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -61,18 +62,11 @@ public class SpecialisedCells {
             StorageCells.addCellHandler(SpecialisedCellHandler.INSTANCE);
         });
         String storageCellGroup = GuiText.StorageCells.getTranslationKey();
-        var itemCells = List.of(
-                SCItems.ARMORY_CELL_1K, SCItems.ARMORY_CELL_4K, SCItems.ARMORY_CELL_16K,
-                SCItems.ARMORY_CELL_64K, SCItems.ARMORY_CELL_256K,
-                SCItems.ORE_CELL_1K, SCItems.ORE_CELL_4K, SCItems.ORE_CELL_16K, SCItems.ORE_CELL_64K,
-                SCItems.ORE_CELL_256K,
-                SCItems.ENCHANTED_BOOK_CELL_1K, SCItems.ENCHANTED_BOOK_CELL_4K, SCItems.ENCHANTED_BOOK_CELL_16K,
-                SCItems.ENCHANTED_BOOK_CELL_64K, SCItems.ENCHANTED_BOOK_CELL_256K,
-                SCItems.UNLIMITED_DISK_1K, SCItems.UNLIMITED_DISK_4K, SCItems.UNLIMITED_DISK_16K,
-                SCItems.UNLIMITED_DISK_64K, SCItems.UNLIMITED_DISK_256K
-        );
-        for (var itemCell : itemCells) {
-            Item cellItem = itemCell.get();
+        // 所有专用元件/通用磁盘统一支持升级卡（新增档位无需再改这里）
+        for (var entry : SCItems.ITEMS.getEntries()) {
+            if (!(entry.get() instanceof ItemSpecialisedCell cellItem)) {
+                continue;
+            }
             Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, cellItem, 1, storageCellGroup);
             Upgrades.add(AEItems.VOID_CARD, cellItem, 1, storageCellGroup);
             if (!(cellItem instanceof ItemEnchantedBookCell)) {
