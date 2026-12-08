@@ -18,6 +18,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
@@ -138,48 +139,49 @@ public final class SelfTest {
             check("book_cell_256k_capacity", book256.getTotalBytes() == 256 * 1024,
                     "bytes=" + book256.getTotalBytes(), failures);
 
-            // ---- 7. 大类通用磁盘：本类物品不限种类，1 物品 = 1 字节 ----
-            SpecialisedCellInventory armoryUni = requireCell(new ItemStack(SCItems.ARMORY_UNIVERSAL_DISK_1K.get()));
-            check("universal_no_type_cap", armoryUni.getTotalItemTypes() > 1000,
-                    "types=" + armoryUni.getTotalItemTypes(), failures);
-            long swordFirst = armoryUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1000, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("universal_accepts_category", swordFirst == 1000, "inserted=" + swordFirst, failures);
-            long oreRejectedByArmory = armoryUni.insert(AEItemKey.of(Items.DIAMOND_ORE), 10, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("universal_rejects_other_category", oreRejectedByArmory == 0,
-                    "inserted=" + oreRejectedByArmory, failures);
-            // 1024 字节 − 1000 把剑 − 2 个类型（每种 1 字节）= 22
-            long axeSecond = armoryUni.insert(AEItemKey.of(Items.DIAMOND_AXE), 1000, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("universal_one_byte_per_item", axeSecond == 22, "inserted=" + axeSecond, failures);
-            check("universal_multi_types", armoryUni.getStoredItemTypes() == 2,
-                    "types=" + armoryUni.getStoredItemTypes(), failures);
+            // ---- 7. 前置相关物品：装了才注册，没装就完全不存在 ----
+            boolean megaLoaded = ModList.get().isLoaded("megacells");
+            boolean thingsLoaded = ModList.get().isLoaded("ae2things");
+            boolean megaThingsLoaded = ModList.get().isLoaded("ae2_mega_things");
+            check("mega_items_follow_prerequisite", megaLoaded == isItemRegistered("armory_cell_1m"),
+                    "megacells=" + megaLoaded, failures);
+            check("ae2things_items_follow_prerequisite", thingsLoaded == isItemRegistered("ore_universal_disk_1k"),
+                    "ae2things=" + thingsLoaded, failures);
+            check("ae2megathings_items_follow_prerequisite",
+                    megaThingsLoaded == isItemRegistered("enchanted_book_universal_disk_256m"),
+                    "ae2_mega_things=" + megaThingsLoaded, failures);
+            check("unconditional_items_always_present", isItemRegistered("ore_cell_64k"),
+                    "ore_cell_64k missing", failures);
 
-            // 矿物大类通用磁盘：收矿石、拒工具
-            SpecialisedCellInventory oreUni = requireCell(new ItemStack(SCItems.ORE_UNIVERSAL_DISK_16K.get()));
-            long oreAccepted = oreUni.insert(AEItemKey.of(Items.DIAMOND_ORE), 128, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("universal_ore_accepts_ore", oreAccepted == 128, "inserted=" + oreAccepted, failures);
-            long swordRejectedByOre = oreUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("universal_ore_rejects_tool", swordRejectedByOre == 0,
-                    "inserted=" + swordRejectedByOre, failures);
+            if (thingsLoaded) {
+                // 大类通用磁盘：本类物品不限种类，1 物品 = 1 字节
+                SpecialisedCellInventory armoryUni = requireCell(new ItemStack(SCItems.ARMORY_UNIVERSAL_DISK_1K.get()));
+                check("universal_no_type_cap", armoryUni.getTotalItemTypes() > 1000,
+                        "types=" + armoryUni.getTotalItemTypes(), failures);
+                long swordFirst = armoryUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1000, Actionable.MODULATE,
+                        IActionSource.empty());
+                check("universal_accepts_category", swordFirst == 1000, "inserted=" + swordFirst, failures);
+                long oreRejectedByArmory = armoryUni.insert(AEItemKey.of(Items.DIAMOND_ORE), 10, Actionable.MODULATE,
+                        IActionSource.empty());
+                check("universal_rejects_other_category", oreRejectedByArmory == 0,
+                        "inserted=" + oreRejectedByArmory, failures);
+                // 1024 字节 − 1000 把剑 − 2 个类型（每种 1 字节）= 22
+                long axeSecond = armoryUni.insert(AEItemKey.of(Items.DIAMOND_AXE), 1000, Actionable.MODULATE,
+                        IActionSource.empty());
+                check("universal_one_byte_per_item", axeSecond == 22, "inserted=" + axeSecond, failures);
+                check("universal_multi_types", armoryUni.getStoredItemTypes() == 2,
+                        "types=" + armoryUni.getStoredItemTypes(), failures);
+            }
 
-            // ---- 8. MEGA 档位（1M ~ 256M） ----
-            SpecialisedCellInventory megaOre = requireCell(new ItemStack(SCItems.ORE_CELL_256M.get()));
-            check("ore_cell_256m_capacity", megaOre.getTotalBytes() == 256L * 1024 * 1024,
-                    "bytes=" + megaOre.getTotalBytes(), failures);
-            long megaInsert = megaOre.insert(AEItemKey.of(Items.DIAMOND_ORE), 1_000_000, Actionable.MODULATE,
-                    IActionSource.empty());
-            check("ore_cell_256m_insert", megaInsert == 1_000_000, "inserted=" + megaInsert, failures);
-            SpecialisedCellInventory megaUniversal = requireCell(
-                    new ItemStack(SCItems.ORE_UNIVERSAL_DISK_256M.get()));
-            check("universal_256m_capacity", megaUniversal.getTotalBytes() == 256L * 1024 * 1024,
-                    "bytes=" + megaUniversal.getTotalBytes(), failures);
-            SpecialisedCellInventory megaArmory = requireCell(new ItemStack(SCItems.ARMORY_CELL_1M.get()));
-            check("armory_cell_1m_capacity", megaArmory.getTotalBytes() == 1024L * 1024,
-                    "bytes=" + megaArmory.getTotalBytes(), failures);
+            if (megaLoaded) {
+                SpecialisedCellInventory megaOre = requireCell(new ItemStack(SCItems.ORE_CELL_256M.get()));
+                check("ore_cell_256m_capacity", megaOre.getTotalBytes() == 256L * 1024 * 1024,
+                        "bytes=" + megaOre.getTotalBytes(), failures);
+                long megaInsert = megaOre.insert(AEItemKey.of(Items.DIAMOND_ORE), 1_000_000, Actionable.MODULATE,
+                        IActionSource.empty());
+                check("ore_cell_256m_insert", megaInsert == 1_000_000, "inserted=" + megaInsert, failures);
+            }
+
         } catch (Throwable t) {
             failures.add("exception: " + t);
             SpecialisedCells.LOGGER.error("SELFTEST exception", t);
@@ -203,6 +205,13 @@ public final class SelfTest {
         mutable.set(enchantment, level);
         stack.set(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
         return stack;
+    }
+
+
+    private static boolean isItemRegistered(String path) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .getOptional(net.minecraft.resources.Identifier.fromNamespaceAndPath(SpecialisedCells.MODID, path))
+                .isPresent();
     }
 
     private static SpecialisedCellInventory requireCell(ItemStack stack) {

@@ -58,14 +58,16 @@ public class SpecialisedCells {
         });
         String storageCellGroup = GuiText.StorageCells.getTranslationKey();
         // 所有专用元件/通用磁盘统一支持升级卡（新增档位无需再改这里）
-        for (var entry : SCItems.ITEMS.getEntries()) {
-            if (!(entry.get() instanceof ItemSpecialisedCell cellItem)) {
-                continue;
-            }
-            Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, cellItem, 1, storageCellGroup);
-            Upgrades.add(AEItems.VOID_CARD, cellItem, 1, storageCellGroup);
-            if (!(cellItem instanceof ItemEnchantedBookCell)) {
-                Upgrades.add(AEItems.INVERTER_CARD, cellItem, 1, storageCellGroup);
+        for (var register : SCItems.activeItemRegisters()) {
+            for (var entry : register.getEntries()) {
+                if (!(entry.get() instanceof ItemSpecialisedCell cellItem)) {
+                    continue;
+                }
+                Upgrades.add(AEItems.EQUAL_DISTRIBUTION_CARD, cellItem, 1, storageCellGroup);
+                Upgrades.add(AEItems.VOID_CARD, cellItem, 1, storageCellGroup);
+                if (!(cellItem instanceof ItemEnchantedBookCell)) {
+                    Upgrades.add(AEItems.INVERTER_CARD, cellItem, 1, storageCellGroup);
+                }
             }
         }
     }
