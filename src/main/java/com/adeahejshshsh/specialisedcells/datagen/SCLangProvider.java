@@ -34,17 +34,19 @@ public class SCLangProvider extends LanguageProvider {
         addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME Enchanted Book Cell");
         addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME Enchanted Book Cell");
 
-        addItem(SCItems.UNLIMITED_DISK_HOUSING, "Unlimited Disk Housing");
-        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k" }) {
-            add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME Unlimited Disk");
-        }
 
         for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {
             var mega_tier = tier.substring(0, tier.length() - 1).toUpperCase() + "M";
             add("item." + SpecialisedCells.MODID + ".armory_cell_" + tier, mega_tier + " ME Armory Cell");
             add("item." + SpecialisedCells.MODID + ".ore_cell_" + tier, mega_tier + " ME Ore Cell");
             add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_" + tier, mega_tier + " ME Enchanted Book Cell");
-            add("item." + SpecialisedCells.MODID + ".unlimited_disk_" + tier, mega_tier + " ME Unlimited Disk");
+        }
+
+        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k", "1m", "4m", "16m", "64m", "256m" }) {
+            var label = tier.substring(0, tier.length() - 1).toUpperCase() + tier.substring(tier.length() - 1);
+            add("item." + SpecialisedCells.MODID + ".armory_universal_disk_" + tier, label + " ME Armory Disk");
+            add("item." + SpecialisedCells.MODID + ".ore_universal_disk_" + tier, label + " ME Ore Disk");
+            add("item." + SpecialisedCells.MODID + ".enchanted_book_universal_disk_" + tier, label + " ME Enchanted Book Disk");
         }
 
         add("itemGroup.specialised_cells", "Specialised Cells");
