@@ -31,8 +31,8 @@ Applied Energistics 2 的专用存储元件附加模组：**军械**、**矿物*
 | 附魔书通用磁盘 | 1k / 4k / 16k / 64k / 256k / 1M / 4M / 16M / 64M / 256M | 附魔书，没有类型上限；同上 |
 
 - 对应外壳（housing）在工作台合成，元件 = 外壳 + AE2 的存储元件核心
-- **1M ~ 256M** 档位需要可选前置 [MEGA Cells](https://github.com/62832/MEGACells)（提供对应等级的存储元件核心；未安装时这些配方不会出现，元件本身仍可通过其他方式获得）
-- **通用磁盘**的 1k~256k 档位需要可选前置 [AE2Things](https://github.com/Technici4n/AE2Things-Forge)，1M~256M 档位需要可选前置 [AE2MEGAThings](https://github.com/Lapis256/AE2MEGAThings)（未安装时对应配方不会出现）
+- **1M ~ 256M** 档位需要可选前置 [MEGA Cells](https://github.com/62832/MEGACells)：未安装时这 15 个元件**根本不会注册**（游戏里不存在），配方同时被条件屏蔽
+- **通用磁盘**的 1k~256k 需可选前置 [AE2Things](https://github.com/Technici4n/AE2Things-Forge)，1M~256M 需可选前置 [AE2MEGAThings](https://github.com/Lapis256/AE2MEGAThings)：未安装对应前置时，那一档的磁盘**不会注册**（游戏里不存在）
 - 支持逆变卡、溢出销毁卡、均分卡；可在 AE2 的元件工作台里做分区过滤（含按标签过滤）
 - 元件内容保存在世界存档中，物品本身只记录 UUID 与计数，不会撑爆物品数据
 
