@@ -8,7 +8,9 @@ import appeng.core.localization.GuiText;
 import com.mojang.logging.LogUtils;
 import com.adeahejshshsh.specialisedcells.cells.SpecialisedCellHandler;
 import com.adeahejshshsh.specialisedcells.items.ItemEnchantedBookCell;
+import com.adeahejshshsh.specialisedcells.items.ItemOreCell;
 import com.adeahejshshsh.specialisedcells.items.ItemSpecialisedCell;
+import com.adeahejshshsh.specialisedcells.items.ItemUniversalCell;
 import com.adeahejshshsh.specialisedcells.storage.StorageManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -86,21 +88,23 @@ public class SpecialisedCells {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            // 26.1: 存储元件在驱动器中的模型仍需在客户端注册；染色改由物品模型定义里的 tint source 完成
-            // （见 assets/specialised_cells/items/*.json）
+            // 驱动器/ME 箱子内的元件模型：按大类注册，覆盖所有档位（含前置提供的档位）
             Identifier armoryCellModel = Identifier.fromNamespaceAndPath(MODID, "block/drive/cells/armory_cell");
             Identifier oreCellModel = Identifier.fromNamespaceAndPath(MODID, "block/drive/cells/ore_cell");
             Identifier ebCellModel = Identifier.fromNamespaceAndPath(MODID, "block/drive/cells/enchanted_cell");
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_1K.get(), armoryCellModel);
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_4K.get(), armoryCellModel);
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_16K.get(), armoryCellModel);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_1K.get(), ebCellModel);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_4K.get(), ebCellModel);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_16K.get(), ebCellModel);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_1K.get(), oreCellModel);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_4K.get(), oreCellModel);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_16K.get(), oreCellModel);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_64K.get(), oreCellModel);
+            Identifier universalCellModel = Identifier.fromNamespaceAndPath(MODID, "block/drive/cells/universal_cell");
+            for (var register : SCItems.activeItemRegisters()) {
+                for (var entry : register.getEntries()) {
+                    if (!(entry.get() instanceof ItemSpecialisedCell cell)) {
+                        continue;
+                    }
+                    Identifier model = cell instanceof ItemOreCell ? oreCellModel
+                            : cell instanceof ItemUniversalCell ? universalCellModel
+                            : cell instanceof ItemEnchantedBookCell ? ebCellModel
+                            : armoryCellModel;
+                    StorageCellModels.registerModel(cell, model);
+                }
+            }
         }
     }
 }
