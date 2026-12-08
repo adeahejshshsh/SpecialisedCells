@@ -1,11 +1,13 @@
 package com.adeahejshshsh.specialisedcells;
 
-import appeng.api.ids.AEItemIds;
+import appeng.api.stacks.AEItemKey;
 import com.adeahejshshsh.specialisedcells.items.ItemEnchantedBookCell;
 import com.adeahejshshsh.specialisedcells.items.ItemOreCell;
+import com.adeahejshshsh.specialisedcells.items.ItemSpecialisedCell;
 import com.adeahejshshsh.specialisedcells.items.ItemTagBasedCell;
 import com.adeahejshshsh.specialisedcells.items.ItemTagWrapper;
 import com.adeahejshshsh.specialisedcells.items.ItemUniversalCell;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
@@ -21,134 +23,180 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
-public class SCItems {
+/**
+ * 物品注册。档位由下面的表格驱动：加档位只改表，不用再堆重复的注册语句。
+ * 三个可选前置（MEGA Cells / AE2Things / AE2MEGAThings）的物品放在独立注册表里，前置没装时整组不注册。
+ */
+public final class SCItems {
+    private SCItems() {
+    }
+
+    // ------------------------------------------------------------------ 注册表
+
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpecialisedCells.MODID);
-    /** 仅在前置 MEGA Cells 安装时注册（1M~256M 专用元件） */
+    /** 1M~256M 专用元件：需要 MEGA Cells */
     public static final DeferredRegister.Items MEGA_ITEMS = DeferredRegister.createItems(SpecialisedCells.MODID);
-    /** 仅在 AE2Things 安装时注册（1k~256k 通用磁盘） */
+    /** 1k~256k 通用磁盘：需要 AE2Things */
     public static final DeferredRegister.Items AE2THINGS_ITEMS = DeferredRegister.createItems(SpecialisedCells.MODID);
-    /** 仅在 AE2MEGAThings 安装时注册（1M~256M 通用磁盘） */
-    public static final DeferredRegister.Items AE2MEGATHINGS_ITEMS = DeferredRegister.createItems(SpecialisedCells.MODID);
+    /** 1M~256M 通用磁盘：需要 AE2MEGAThings */
+    public static final DeferredRegister.Items AE2MEGATHINGS_ITEMS = DeferredRegister
+            .createItems(SpecialisedCells.MODID);
 
-    public static final ItemLike CELL_COMPONENT_1K = item(AEItemIds.CELL_COMPONENT_1K);
-    public static final ItemLike CELL_COMPONENT_4K = item(AEItemIds.CELL_COMPONENT_4K);
-    public static final ItemLike CELL_COMPONENT_16K = item(AEItemIds.CELL_COMPONENT_16K);
-    public static final ItemLike CELL_COMPONENT_64K = item(AEItemIds.CELL_COMPONENT_64K);
-    public static final ItemLike CELL_COMPONENT_256K = item(AEItemIds.CELL_COMPONENT_256K);
+    // ------------------------------------------------------------------ 档位表
 
+    /** 基础档位（1k ~ 256k）：核心来自 AE2 */
+    public static final String[] BASE_TIERS = { "1k", "4k", "16k", "64k", "256k" };
+    public static final int[] BASE_KILOBYTES = { 1, 4, 16, 64, 256 };
+    private static final double[] BASE_DRAIN = { 1.5, 2.0, 2.5, 3.0, 3.5 };
+    /** 矿物元件的基础档位耗电比其他大类略低 */
+    private static final double[] ORE_BASE_DRAIN = { 1.0, 1.5, 2.0, 2.5, 3.0 };
 
-    public static final ItemLike MEGA_COMPONENT_1M = item(Identifier.fromNamespaceAndPath("megacells", "cell_component_1m"));
-    public static final ItemLike MEGA_COMPONENT_4M = item(Identifier.fromNamespaceAndPath("megacells", "cell_component_4m"));
-    public static final ItemLike MEGA_COMPONENT_16M = item(Identifier.fromNamespaceAndPath("megacells", "cell_component_16m"));
-    public static final ItemLike MEGA_COMPONENT_64M = item(Identifier.fromNamespaceAndPath("megacells", "cell_component_64m"));
-    public static final ItemLike MEGA_COMPONENT_256M = item(Identifier.fromNamespaceAndPath("megacells", "cell_component_256m"));
+    /** 每个新物品类型占用的字节数（基础档位，随档位递增） */
+    private static final int[] ARMORY_BYTES_PER_TYPE = { 16, 32, 48, 64, 80 };
+    private static final int[] ORE_BYTES_PER_TYPE = { 8, 32, 64, 128, 256 };
+    private static final int[] BOOK_BYTES_PER_TYPE = { 16, 32, 48, 64, 80 };
+
+    /** MEGA 档位（1M ~ 256M）：核心来自 MEGA Cells */
+    public static final String[] MEGA_TIERS = { "1m", "4m", "16m", "64m", "256m" };
+    public static final int[] MEGA_KILOBYTES = { 1024, 4096, 16384, 65536, 262144 };
+    private static final double[] MEGA_DRAIN = { 3.0, 3.5, 4.0, 4.5, 5.0 };
+    /** MEGA 档位容量足够大，每类型的字节开销统一取 256 */
+    private static final int MEGA_BYTES_PER_TYPE = 256;
+
+    // ------------------------------------------------------------------ 外壳与占位物品
 
     public static final DeferredItem<Item> ARMORY_CELL_HOUSING = ITEMS.registerItem("armory_cell_housing", Item::new);
-    public static final DeferredItem<Item> ARMORY_CELL_1K = ITEMS.registerItem("armory_cell_1k", props -> new ItemTagBasedCell(props, 1.5, 16, 31, 1, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_1K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_4K = ITEMS.registerItem("armory_cell_4k", props -> new ItemTagBasedCell(props, 2, 32, 31, 4, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_4K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_16K = ITEMS.registerItem("armory_cell_16k", props -> new ItemTagBasedCell(props, 2.5, 48, 31, 16, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_16K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_64K = ITEMS.registerItem("armory_cell_64k", props -> new ItemTagBasedCell(props, 3.0, 64, 31, 64, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_64K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_256K = ITEMS.registerItem("armory_cell_256k", props -> new ItemTagBasedCell(props, 3.5, 80, 31, 256, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_256K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_1M = MEGA_ITEMS.registerItem("armory_cell_1m", props -> new ItemTagBasedCell(props, 3.0, 256, 31, 1024, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_1M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_4M = MEGA_ITEMS.registerItem("armory_cell_4m", props -> new ItemTagBasedCell(props, 3.5, 256, 31, 4096, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_4M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_16M = MEGA_ITEMS.registerItem("armory_cell_16m", props -> new ItemTagBasedCell(props, 4.0, 256, 31, 16384, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_16M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_64M = MEGA_ITEMS.registerItem("armory_cell_64m", props -> new ItemTagBasedCell(props, 4.5, 256, 31, 65536, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_64M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_CELL_256M = MEGA_ITEMS.registerItem("armory_cell_256m", props -> new ItemTagBasedCell(props, 5.0, 256, 31, 262144, SCTags.ARMORY_CELL_STORABLE, MEGA_COMPONENT_256M, ARMORY_CELL_HOUSING));
-
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_HOUSING = ITEMS.registerItem("enchanted_book_cell_housing", props -> new Item(props) {
-        @Override
-        public boolean isFoil(@NotNull ItemStack pStack) {
-            return true;
-        }
-    });
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_1K = ITEMS.registerItem("enchanted_book_cell_1k", props -> new ItemEnchantedBookCell(props, 1.5, 16, 63, 1, CELL_COMPONENT_1K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_4K = ITEMS.registerItem("enchanted_book_cell_4k", props -> new ItemEnchantedBookCell(props, 2, 32, 63, 4, CELL_COMPONENT_4K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_16K = ITEMS.registerItem("enchanted_book_cell_16k", props -> new ItemEnchantedBookCell(props, 2.5, 48, 63, 16, CELL_COMPONENT_16K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_64K = ITEMS.registerItem("enchanted_book_cell_64k", props -> new ItemEnchantedBookCell(props, 3.0, 64, 63, 64, CELL_COMPONENT_64K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_256K = ITEMS.registerItem("enchanted_book_cell_256k", props -> new ItemEnchantedBookCell(props, 3.5, 80, 63, 256, CELL_COMPONENT_256K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_1M = MEGA_ITEMS.registerItem("enchanted_book_cell_1m", props -> new ItemEnchantedBookCell(props, 3.0, 256, 63, 1024, MEGA_COMPONENT_1M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_4M = MEGA_ITEMS.registerItem("enchanted_book_cell_4m", props -> new ItemEnchantedBookCell(props, 3.5, 256, 63, 4096, MEGA_COMPONENT_4M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_16M = MEGA_ITEMS.registerItem("enchanted_book_cell_16m", props -> new ItemEnchantedBookCell(props, 4.0, 256, 63, 16384, MEGA_COMPONENT_16M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_64M = MEGA_ITEMS.registerItem("enchanted_book_cell_64m", props -> new ItemEnchantedBookCell(props, 4.5, 256, 63, 65536, MEGA_COMPONENT_64M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_256M = MEGA_ITEMS.registerItem("enchanted_book_cell_256m", props -> new ItemEnchantedBookCell(props, 5.0, 256, 63, 262144, MEGA_COMPONENT_256M, ENCHANTED_BOOK_CELL_HOUSING));
-
     public static final DeferredItem<Item> ORE_CELL_HOUSING = ITEMS.registerItem("ore_cell_housing", Item::new);
-    public static final DeferredItem<Item> ORE_CELL_1K = ITEMS.registerItem("ore_cell_1k", props -> new ItemOreCell(props, 1, 8, 63, 1, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_1K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_4K = ITEMS.registerItem("ore_cell_4k", props -> new ItemOreCell(props, 1.5, 32, 63, 4, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_4K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_16K = ITEMS.registerItem("ore_cell_16k", props -> new ItemOreCell(props, 2, 64, 63, 16, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_16K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_64K = ITEMS.registerItem("ore_cell_64k", props -> new ItemOreCell(props, 2.5, 128, 63, 64, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_64K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_256K = ITEMS.registerItem("ore_cell_256k", props -> new ItemOreCell(props, 3.0, 256, 63, 256, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_256K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_1M = MEGA_ITEMS.registerItem("ore_cell_1m", props -> new ItemOreCell(props, 3.0, 256, 63, 1024, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_1M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_4M = MEGA_ITEMS.registerItem("ore_cell_4m", props -> new ItemOreCell(props, 3.5, 256, 63, 4096, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_4M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_16M = MEGA_ITEMS.registerItem("ore_cell_16m", props -> new ItemOreCell(props, 4.0, 256, 63, 16384, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_16M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_64M = MEGA_ITEMS.registerItem("ore_cell_64m", props -> new ItemOreCell(props, 4.5, 256, 63, 65536, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_64M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_CELL_256M = MEGA_ITEMS.registerItem("ore_cell_256m", props -> new ItemOreCell(props, 5.0, 256, 63, 262144, SCTags.ORE_CELL_STORABLE, MEGA_COMPONENT_256M, ORE_CELL_HOUSING));
-
-
-    public static final ItemLike AE2THINGS_DISK_1K = item(Identifier.fromNamespaceAndPath("ae2things", "disk_drive_1k"));
-    public static final ItemLike AE2THINGS_DISK_4K = item(Identifier.fromNamespaceAndPath("ae2things", "disk_drive_4k"));
-    public static final ItemLike AE2THINGS_DISK_16K = item(Identifier.fromNamespaceAndPath("ae2things", "disk_drive_16k"));
-    public static final ItemLike AE2THINGS_DISK_64K = item(Identifier.fromNamespaceAndPath("ae2things", "disk_drive_64k"));
-    public static final ItemLike AE2THINGS_DISK_256K = item(Identifier.fromNamespaceAndPath("ae2things", "disk_drive_256k"));
-    public static final ItemLike AE2MEGA_DISK_1M = item(Identifier.fromNamespaceAndPath("ae2_mega_things", "item_disk_drive_1m"));
-    public static final ItemLike AE2MEGA_DISK_4M = item(Identifier.fromNamespaceAndPath("ae2_mega_things", "item_disk_drive_4m"));
-    public static final ItemLike AE2MEGA_DISK_16M = item(Identifier.fromNamespaceAndPath("ae2_mega_things", "item_disk_drive_16m"));
-    public static final ItemLike AE2MEGA_DISK_64M = item(Identifier.fromNamespaceAndPath("ae2_mega_things", "item_disk_drive_64m"));
-    public static final ItemLike AE2MEGA_DISK_256M = item(Identifier.fromNamespaceAndPath("ae2_mega_things", "item_disk_drive_256m"));
-
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_1K = AE2THINGS_ITEMS.registerItem("armory_universal_disk_1k", props -> new ItemUniversalCell(props, 1.5, 1, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2THINGS_DISK_1K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_4K = AE2THINGS_ITEMS.registerItem("armory_universal_disk_4k", props -> new ItemUniversalCell(props, 2.0, 4, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2THINGS_DISK_4K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_16K = AE2THINGS_ITEMS.registerItem("armory_universal_disk_16k", props -> new ItemUniversalCell(props, 2.5, 16, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2THINGS_DISK_16K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_64K = AE2THINGS_ITEMS.registerItem("armory_universal_disk_64k", props -> new ItemUniversalCell(props, 3.0, 64, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2THINGS_DISK_64K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_256K = AE2THINGS_ITEMS.registerItem("armory_universal_disk_256k", props -> new ItemUniversalCell(props, 3.5, 256, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2THINGS_DISK_256K, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_1M = AE2MEGATHINGS_ITEMS.registerItem("armory_universal_disk_1m", props -> new ItemUniversalCell(props, 3.0, 1024, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2MEGA_DISK_1M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_4M = AE2MEGATHINGS_ITEMS.registerItem("armory_universal_disk_4m", props -> new ItemUniversalCell(props, 3.5, 4096, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2MEGA_DISK_4M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_16M = AE2MEGATHINGS_ITEMS.registerItem("armory_universal_disk_16m", props -> new ItemUniversalCell(props, 4.0, 16384, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2MEGA_DISK_16M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_64M = AE2MEGATHINGS_ITEMS.registerItem("armory_universal_disk_64m", props -> new ItemUniversalCell(props, 4.5, 65536, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2MEGA_DISK_64M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ARMORY_UNIVERSAL_DISK_256M = AE2MEGATHINGS_ITEMS.registerItem("armory_universal_disk_256m", props -> new ItemUniversalCell(props, 5.0, 262144, key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), AE2MEGA_DISK_256M, ARMORY_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_1K = AE2THINGS_ITEMS.registerItem("ore_universal_disk_1k", props -> new ItemUniversalCell(props, 1.5, 1, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2THINGS_DISK_1K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_4K = AE2THINGS_ITEMS.registerItem("ore_universal_disk_4k", props -> new ItemUniversalCell(props, 2.0, 4, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2THINGS_DISK_4K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_16K = AE2THINGS_ITEMS.registerItem("ore_universal_disk_16k", props -> new ItemUniversalCell(props, 2.5, 16, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2THINGS_DISK_16K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_64K = AE2THINGS_ITEMS.registerItem("ore_universal_disk_64k", props -> new ItemUniversalCell(props, 3.0, 64, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2THINGS_DISK_64K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_256K = AE2THINGS_ITEMS.registerItem("ore_universal_disk_256k", props -> new ItemUniversalCell(props, 3.5, 256, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2THINGS_DISK_256K, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_1M = AE2MEGATHINGS_ITEMS.registerItem("ore_universal_disk_1m", props -> new ItemUniversalCell(props, 3.0, 1024, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2MEGA_DISK_1M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_4M = AE2MEGATHINGS_ITEMS.registerItem("ore_universal_disk_4m", props -> new ItemUniversalCell(props, 3.5, 4096, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2MEGA_DISK_4M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_16M = AE2MEGATHINGS_ITEMS.registerItem("ore_universal_disk_16m", props -> new ItemUniversalCell(props, 4.0, 16384, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2MEGA_DISK_16M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_64M = AE2MEGATHINGS_ITEMS.registerItem("ore_universal_disk_64m", props -> new ItemUniversalCell(props, 4.5, 65536, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2MEGA_DISK_64M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ORE_UNIVERSAL_DISK_256M = AE2MEGATHINGS_ITEMS.registerItem("ore_universal_disk_256m", props -> new ItemUniversalCell(props, 5.0, 262144, key -> key.isTagged(SCTags.ORE_CELL_STORABLE), AE2MEGA_DISK_256M, ORE_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_1K = AE2THINGS_ITEMS.registerItem("enchanted_book_universal_disk_1k", props -> new ItemUniversalCell(props, 1.5, 1, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2THINGS_DISK_1K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_4K = AE2THINGS_ITEMS.registerItem("enchanted_book_universal_disk_4k", props -> new ItemUniversalCell(props, 2.0, 4, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2THINGS_DISK_4K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_16K = AE2THINGS_ITEMS.registerItem("enchanted_book_universal_disk_16k", props -> new ItemUniversalCell(props, 2.5, 16, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2THINGS_DISK_16K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_64K = AE2THINGS_ITEMS.registerItem("enchanted_book_universal_disk_64k", props -> new ItemUniversalCell(props, 3.0, 64, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2THINGS_DISK_64K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_256K = AE2THINGS_ITEMS.registerItem("enchanted_book_universal_disk_256k", props -> new ItemUniversalCell(props, 3.5, 256, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2THINGS_DISK_256K, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_1M = AE2MEGATHINGS_ITEMS.registerItem("enchanted_book_universal_disk_1m", props -> new ItemUniversalCell(props, 3.0, 1024, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2MEGA_DISK_1M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_4M = AE2MEGATHINGS_ITEMS.registerItem("enchanted_book_universal_disk_4m", props -> new ItemUniversalCell(props, 3.5, 4096, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2MEGA_DISK_4M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_16M = AE2MEGATHINGS_ITEMS.registerItem("enchanted_book_universal_disk_16m", props -> new ItemUniversalCell(props, 4.0, 16384, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2MEGA_DISK_16M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_64M = AE2MEGATHINGS_ITEMS.registerItem("enchanted_book_universal_disk_64m", props -> new ItemUniversalCell(props, 4.5, 65536, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2MEGA_DISK_64M, ENCHANTED_BOOK_CELL_HOUSING));
-    public static final DeferredItem<Item> ENCHANTED_BOOK_UNIVERSAL_DISK_256M = AE2MEGATHINGS_ITEMS.registerItem("enchanted_book_universal_disk_256m", props -> new ItemUniversalCell(props, 5.0, 262144, key -> key.getItem() == Items.ENCHANTED_BOOK, AE2MEGA_DISK_256M, ENCHANTED_BOOK_CELL_HOUSING));
-
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_HOUSING = ITEMS.registerItem(
+            "enchanted_book_cell_housing", props -> new Item(props) {
+                @Override
+                public boolean isFoil(@NotNull ItemStack stack) {
+                    return true;
+                }
+            });
+    /** 内部占位物：表示一个物品标签，不出现在创造标签页里 */
     public static final DeferredItem<ItemTagWrapper> TAG_WRAPPER = ITEMS.registerItem("tag_wrapper", ItemTagWrapper::new);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPECIALISED_CELLS_TAB = SpecialisedCells.CREATIVE_MODE_TABS.register("specialised_cells", () -> CreativeModeTab.builder()
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> ARMORY_CELL_1K.get().getDefaultInstance())
-            .title(Component.translatable("itemGroup.specialised_cells"))
-            .displayItems((parameters, output) -> {
-                for (var register : activeItemRegisters()) {
-                    for (DeferredHolder<Item, ? extends Item> entry : register.getEntries()) {
-                        if (entry == TAG_WRAPPER) {
-                            continue;
-                        }
-                        output.accept(entry.get());
-                    }
-                }
-            }).build());
+    static {
+        registerCells();
+    }
+
+    // ------------------------------------------------------------------ 注册
+
+    private static void registerCells() {
+        for (int i = 0; i < BASE_TIERS.length; i++) {
+            String tier = BASE_TIERS[i];
+            int kb = BASE_KILOBYTES[i];
+
+            registerArmory(ITEMS, tier, BASE_DRAIN[i], kb, ARMORY_BYTES_PER_TYPE[i], ae2Component(tier));
+            registerOre(ITEMS, tier, ORE_BASE_DRAIN[i], kb, ORE_BYTES_PER_TYPE[i], ae2Component(tier));
+            registerBook(ITEMS, tier, BASE_DRAIN[i], kb, BOOK_BYTES_PER_TYPE[i], ae2Component(tier));
+
+            registerUniversal(AE2THINGS_ITEMS, "armory_universal_disk_" + tier, BASE_DRAIN[i], kb,
+                    key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), ae2thingsDisk(tier), ARMORY_CELL_HOUSING);
+            registerUniversal(AE2THINGS_ITEMS, "ore_universal_disk_" + tier, ORE_BASE_DRAIN[i], kb,
+                    key -> key.isTagged(SCTags.ORE_CELL_STORABLE), ae2thingsDisk(tier), ORE_CELL_HOUSING);
+            registerUniversal(AE2THINGS_ITEMS, "enchanted_book_universal_disk_" + tier, BASE_DRAIN[i], kb,
+                    key -> key.getItem() == Items.ENCHANTED_BOOK, ae2thingsDisk(tier), ENCHANTED_BOOK_CELL_HOUSING);
+        }
+
+        for (int i = 0; i < MEGA_TIERS.length; i++) {
+            String tier = MEGA_TIERS[i];
+            int kb = MEGA_KILOBYTES[i];
+
+            registerArmory(MEGA_ITEMS, tier, MEGA_DRAIN[i], kb, MEGA_BYTES_PER_TYPE, megaComponent(tier));
+            registerOre(MEGA_ITEMS, tier, MEGA_DRAIN[i], kb, MEGA_BYTES_PER_TYPE, megaComponent(tier));
+            registerBook(MEGA_ITEMS, tier, MEGA_DRAIN[i], kb, MEGA_BYTES_PER_TYPE, megaComponent(tier));
+
+            registerUniversal(AE2MEGATHINGS_ITEMS, "armory_universal_disk_" + tier, MEGA_DRAIN[i], kb,
+                    key -> key.isTagged(SCTags.ARMORY_CELL_STORABLE), ae2megaDisk(tier), ARMORY_CELL_HOUSING);
+            registerUniversal(AE2MEGATHINGS_ITEMS, "ore_universal_disk_" + tier, MEGA_DRAIN[i], kb,
+                    key -> key.isTagged(SCTags.ORE_CELL_STORABLE), ae2megaDisk(tier), ORE_CELL_HOUSING);
+            registerUniversal(AE2MEGATHINGS_ITEMS, "enchanted_book_universal_disk_" + tier, MEGA_DRAIN[i], kb,
+                    key -> key.getItem() == Items.ENCHANTED_BOOK, ae2megaDisk(tier), ENCHANTED_BOOK_CELL_HOUSING);
+        }
+    }
+
+    private static void registerArmory(DeferredRegister.Items reg, String tier, double drain, int kb, int bytes,
+            ItemLike core) {
+        reg.registerItem("armory_cell_" + tier, props -> new ItemTagBasedCell(props, drain, bytes, 31, kb,
+                SCTags.ARMORY_CELL_STORABLE, core, ARMORY_CELL_HOUSING));
+    }
+
+    private static void registerOre(DeferredRegister.Items reg, String tier, double drain, int kb, int bytes,
+            ItemLike core) {
+        reg.registerItem("ore_cell_" + tier, props -> new ItemOreCell(props, drain, bytes, 63, kb,
+                SCTags.ORE_CELL_STORABLE, core, ORE_CELL_HOUSING));
+    }
+
+    private static void registerBook(DeferredRegister.Items reg, String tier, double drain, int kb, int bytes,
+            ItemLike core) {
+        reg.registerItem("enchanted_book_cell_" + tier, props -> new ItemEnchantedBookCell(props, drain, bytes, 63, kb, core, ENCHANTED_BOOK_CELL_HOUSING));
+    }
+
+    private static void registerUniversal(DeferredRegister.Items reg, String id, double drain, int kb,
+            Predicate<AEItemKey> allowed, ItemLike core, ItemLike housing) {
+        reg.registerItem(id, props -> new ItemUniversalCell(props, drain, kb, allowed, core, housing));
+    }
+
+    // ------------------------------------------------------------------ 前置物品引用
+
+    private static ItemLike ae2Component(String tier) {
+        return item("ae2", "cell_component_" + tier);
+    }
+
+    private static ItemLike megaComponent(String tier) {
+        return item("megacells", "cell_component_" + tier);
+    }
+
+    private static ItemLike ae2thingsDisk(String tier) {
+        return item("ae2things", "disk_drive_" + tier);
+    }
+
+    private static ItemLike ae2megaDisk(String tier) {
+        return item("ae2_mega_things", "item_disk_drive_" + tier);
+    }
+
+    /** 引用其他模组的物品（未安装时只在真正取用时才会失败） */
+    private static ItemLike item(String namespace, String path) {
+        return DeferredItem.createItem(Identifier.fromNamespaceAndPath(namespace, path));
+    }
+
+    // ------------------------------------------------------------------ 查询与注册入口
+
+    /** 按 id 取本模组的物品，不存在时返回空 */
+    public static java.util.Optional<Item> find(String path) {
+        return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(SpecialisedCells.MODID, path));
+    }
+
+    /** 按 id 取物品栈，不存在时返回 {@link ItemStack#EMPTY} */
+    public static ItemStack stack(String path) {
+        return find(path).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    /** 当前实际注册的物品注册表（创造标签页、升级卡、客户端模型都遍历它） */
+    public static List<DeferredRegister.Items> activeItemRegisters() {
+        List<DeferredRegister.Items> registers = new ArrayList<>(4);
+        registers.add(ITEMS);
+        if (ModList.get().isLoaded("megacells")) {
+            registers.add(MEGA_ITEMS);
+        }
+        if (ModList.get().isLoaded("ae2things")) {
+            registers.add(AE2THINGS_ITEMS);
+        }
+        if (ModList.get().isLoaded("ae2_mega_things")) {
+            registers.add(AE2MEGATHINGS_ITEMS);
+        }
+        return registers;
+    }
 
     static void init(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
-        // 前置未安装时整组不注册，物品在游戏里根本不存在
+        // 前置未安装时整组不注册：物品在游戏里不存在
         if (ModList.get().isLoaded("megacells")) {
             MEGA_ITEMS.register(modEventBus);
         }
@@ -160,23 +208,21 @@ public class SCItems {
         }
     }
 
-    /** 当前实际注册的物品注册表（供创造标签页与升级卡注册遍历） */
-    public static List<DeferredRegister.Items> activeItemRegisters() {
-        var result = new java.util.ArrayList<DeferredRegister.Items>();
-        result.add(ITEMS);
-        if (ModList.get().isLoaded("megacells")) {
-            result.add(MEGA_ITEMS);
-        }
-        if (ModList.get().isLoaded("ae2things")) {
-            result.add(AE2THINGS_ITEMS);
-        }
-        if (ModList.get().isLoaded("ae2_mega_things")) {
-            result.add(AE2MEGATHINGS_ITEMS);
-        }
-        return result;
-    }
+    // ------------------------------------------------------------------ 创造标签页
 
-    private static ItemLike item(Identifier location) {
-        return DeferredItem.createItem(location);
-    }
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SPECIALISED_CELLS_TAB = SpecialisedCells.CREATIVE_MODE_TABS
+            .register("specialised_cells", () -> CreativeModeTab.builder()
+                    .withTabsBefore(CreativeModeTabs.COMBAT)
+                    .icon(() -> stack("armory_cell_1k"))
+                    .title(Component.translatable("itemGroup.specialised_cells"))
+                    .displayItems((parameters, output) -> {
+                        for (var register : activeItemRegisters()) {
+                            for (DeferredHolder<Item, ? extends Item> entry : register.getEntries()) {
+                                if (entry == TAG_WRAPPER) {
+                                    continue;
+                                }
+                                output.accept(entry.get());
+                            }
+                        }
+                    }).build());
 }

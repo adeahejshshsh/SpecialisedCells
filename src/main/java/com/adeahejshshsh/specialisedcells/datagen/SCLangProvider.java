@@ -13,26 +13,26 @@ public class SCLangProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        addItem(SCItems.ARMORY_CELL_HOUSING, "Armory Cell Housing");
-        addItem(SCItems.ARMORY_CELL_1K, "1k ME Armory Cell");
-        addItem(SCItems.ARMORY_CELL_4K, "4k ME Armory Cell");
-        addItem(SCItems.ARMORY_CELL_16K, "16k ME Armory Cell");
-        addItem(SCItems.ARMORY_CELL_64K, "64k ME Armory Cell");
-        addItem(SCItems.ARMORY_CELL_256K, "256k ME Armory Cell");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_housing", "Armory Cell Housing");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_1k", "1k ME Armory Cell");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_4k", "4k ME Armory Cell");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_16k", "16k ME Armory Cell");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_64k", "64k ME Armory Cell");
+        add("item." + SpecialisedCells.MODID + ".armory_cell_256k", "256k ME Armory Cell");
 
-        addItem(SCItems.ORE_CELL_HOUSING, "Ore Cell Housing");
-        addItem(SCItems.ORE_CELL_1K, "1k ME Ore Cell");
-        addItem(SCItems.ORE_CELL_4K, "4k ME Ore Cell");
-        addItem(SCItems.ORE_CELL_16K, "16k ME Ore Cell");
-        addItem(SCItems.ORE_CELL_64K, "64k ME Ore Cell");
-        addItem(SCItems.ORE_CELL_256K, "256k ME Ore Cell");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_housing", "Ore Cell Housing");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_1k", "1k ME Ore Cell");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_4k", "4k ME Ore Cell");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_16k", "16k ME Ore Cell");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_64k", "64k ME Ore Cell");
+        add("item." + SpecialisedCells.MODID + ".ore_cell_256k", "256k ME Ore Cell");
 
-        addItem(SCItems.ENCHANTED_BOOK_CELL_HOUSING, "Enchanted Book Cell Housing");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_1K, "1k ME Enchanted Book Cell");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_4K, "4k ME Enchanted Book Cell");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_16K, "16k ME Enchanted Book Cell");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME Enchanted Book Cell");
-        addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME Enchanted Book Cell");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_housing", "Enchanted Book Cell Housing");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_1k", "1k ME Enchanted Book Cell");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_4k", "4k ME Enchanted Book Cell");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_16k", "16k ME Enchanted Book Cell");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_64k", "64k ME Enchanted Book Cell");
+        add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_256k", "256k ME Enchanted Book Cell");
 
 
         for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {
