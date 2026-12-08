@@ -25,11 +25,14 @@ public class SCItems {
     public static final ItemLike CELL_COMPONENT_4K = item(AEItemIds.CELL_COMPONENT_4K);
     public static final ItemLike CELL_COMPONENT_16K = item(AEItemIds.CELL_COMPONENT_16K);
     public static final ItemLike CELL_COMPONENT_64K = item(AEItemIds.CELL_COMPONENT_64K);
+    public static final ItemLike CELL_COMPONENT_256K = item(AEItemIds.CELL_COMPONENT_256K);
 
     public static final DeferredItem<Item> ARMORY_CELL_HOUSING = ITEMS.register("armory_cell_housing", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ARMORY_CELL_1K = ITEMS.register("armory_cell_1k", () -> new ItemTagBasedCell(1.5, 16, 31, 1, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_1K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_4K = ITEMS.register("armory_cell_4k", () -> new ItemTagBasedCell(2, 32, 31, 4, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_4K, ARMORY_CELL_HOUSING));
     public static final DeferredItem<Item> ARMORY_CELL_16K = ITEMS.register("armory_cell_16k", () -> new ItemTagBasedCell(2.5, 48, 31, 16, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_16K, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_64K = ITEMS.register("armory_cell_64k", () -> new ItemTagBasedCell(3.0, 64, 31, 64, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_64K, ARMORY_CELL_HOUSING));
+    public static final DeferredItem<Item> ARMORY_CELL_256K = ITEMS.register("armory_cell_256k", () -> new ItemTagBasedCell(3.5, 80, 31, 256, SCTags.ARMORY_CELL_STORABLE, CELL_COMPONENT_256K, ARMORY_CELL_HOUSING));
 
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_HOUSING = ITEMS.register("enchanted_book_cell_housing", () -> new Item(new Item.Properties()) {
         @Override
@@ -40,12 +43,15 @@ public class SCItems {
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_1K = ITEMS.register("enchanted_book_cell_1k", () -> new ItemEnchantedBookCell(1.5, 16, 63, 1, CELL_COMPONENT_1K, ENCHANTED_BOOK_CELL_HOUSING));
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_4K = ITEMS.register("enchanted_book_cell_4k", () -> new ItemEnchantedBookCell(2, 32, 63, 4, CELL_COMPONENT_4K, ENCHANTED_BOOK_CELL_HOUSING));
     public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_16K = ITEMS.register("enchanted_book_cell_16k", () -> new ItemEnchantedBookCell(2.5, 48, 63, 16, CELL_COMPONENT_16K, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_64K = ITEMS.register("enchanted_book_cell_64k", () -> new ItemEnchantedBookCell(3.0, 64, 63, 64, CELL_COMPONENT_64K, ENCHANTED_BOOK_CELL_HOUSING));
+    public static final DeferredItem<Item> ENCHANTED_BOOK_CELL_256K = ITEMS.register("enchanted_book_cell_256k", () -> new ItemEnchantedBookCell(3.5, 80, 63, 256, CELL_COMPONENT_256K, ENCHANTED_BOOK_CELL_HOUSING));
 
     public static final DeferredItem<Item> ORE_CELL_HOUSING = ITEMS.register("ore_cell_housing", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ORE_CELL_1K = ITEMS.register("ore_cell_1k", () -> new ItemOreCell(1, 8, 63, 1, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_1K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_4K = ITEMS.register("ore_cell_4k", () -> new ItemOreCell(1.5, 32, 63, 4, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_4K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_16K = ITEMS.register("ore_cell_16k", () -> new ItemOreCell(2, 64, 63, 16, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_16K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_64K = ITEMS.register("ore_cell_64k", () -> new ItemOreCell(2.5, 128, 63, 64, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_64K, ORE_CELL_HOUSING));
+    public static final DeferredItem<Item> ORE_CELL_256K = ITEMS.register("ore_cell_256k", () -> new ItemOreCell(3.0, 256, 63, 256, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_256K, ORE_CELL_HOUSING));
 
     public static final DeferredItem<ItemTagWrapper> TAG_WRAPPER = ITEMS.register("tag_wrapper", ItemTagWrapper::new);
 

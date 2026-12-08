@@ -71,6 +71,11 @@ public class SCRecipeProvider extends RecipeProvider {
         cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_4K, SCItems.ORE_CELL_4K.get(), "ore_cell_4k", hasHousingName, hasHousing);
         cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_16K, SCItems.ORE_CELL_16K.get(), "ore_cell_16k", hasHousingName, hasHousing);
         cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ORE_CELL_64K.get(), "ore_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ARMORY_CELL_64K.get(), "armory_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, SCItems.ARMORY_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ARMORY_CELL_256K.get(), "armory_cell_256k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_64K, SCItems.ENCHANTED_BOOK_CELL_64K.get(), "enchanted_book_cell_64k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, SCItems.ENCHANTED_BOOK_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ENCHANTED_BOOK_CELL_256K.get(), "enchanted_book_cell_256k", hasHousingName, hasHousing);
+        cellRecipe(pWriter, SCItems.ORE_CELL_HOUSING.get(), AEItemIds.CELL_COMPONENT_256K, SCItems.ORE_CELL_256K.get(), "ore_cell_256k", hasHousingName, hasHousing);
     }
 
     private void cellRecipe(RecipeOutput writer, Item housing, ResourceLocation componentId, Item result, String name,
