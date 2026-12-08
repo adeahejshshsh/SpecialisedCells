@@ -137,6 +137,21 @@ public final class SelfTest {
             SpecialisedCellInventory book256 = requireCell(new ItemStack(SCItems.ENCHANTED_BOOK_CELL_256K.get()));
             check("book_cell_256k_capacity", book256.getTotalBytes() == 256 * 1024,
                     "bytes=" + book256.getTotalBytes(), failures);
+
+            // ---- 7. 通用磁盘：不限种类，1 物品 = 1 字节 ----
+            SpecialisedCellInventory unlimited = requireCell(new ItemStack(SCItems.UNLIMITED_DISK_1K.get()));
+            check("unlimited_no_type_cap", unlimited.getTotalItemTypes() > 1000,
+                    "types=" + unlimited.getTotalItemTypes(), failures);
+            long dirtFirst = unlimited.insert(AEItemKey.of(Items.DIRT), 1000, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("unlimited_accepts_any_item", dirtFirst == 1000, "inserted=" + dirtFirst, failures);
+            long oreIntoUnlimited = unlimited.insert(AEItemKey.of(Items.DIAMOND_ORE), 1000, Actionable.MODULATE,
+                    IActionSource.empty());
+            // 1024 字节容量 − 1000 个泥土 − 2 个类型（每种 1 字节）= 22
+            check("unlimited_counts_one_item_per_byte", oreIntoUnlimited == 22,
+                    "inserted=" + oreIntoUnlimited, failures);
+            check("unlimited_multi_types", unlimited.getStoredItemTypes() == 2,
+                    "types=" + unlimited.getStoredItemTypes(), failures);
         } catch (Throwable t) {
             failures.add("exception: " + t);
             SpecialisedCells.LOGGER.error("SELFTEST exception", t);

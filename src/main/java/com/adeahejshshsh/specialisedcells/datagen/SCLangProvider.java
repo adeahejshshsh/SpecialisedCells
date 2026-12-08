@@ -34,6 +34,11 @@ public class SCLangProvider extends LanguageProvider {
         addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME Enchanted Book Cell");
         addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME Enchanted Book Cell");
 
+        addItem(SCItems.UNLIMITED_DISK_HOUSING, "Unlimited Disk Housing");
+        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k" }) {
+            add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME Unlimited Disk");
+        }
+
         add("itemGroup.specialised_cells", "Specialised Cells");
         add("item.specialised_cells.tag_wrapper", "Tag: %s");
 

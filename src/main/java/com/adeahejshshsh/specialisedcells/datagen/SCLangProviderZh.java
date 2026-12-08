@@ -37,6 +37,11 @@ public class SCLangProviderZh extends LanguageProvider {
         addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME 附魔书元件");
         addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME 附魔书元件");
 
+        addItem(SCItems.UNLIMITED_DISK_HOUSING, "通用磁盘外壳");
+        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k" }) {
+            add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME 通用磁盘");
+        }
+
         add("itemGroup.specialised_cells", "专用存储元件");
         add("item.specialised_cells.tag_wrapper", "标签：%s");
 

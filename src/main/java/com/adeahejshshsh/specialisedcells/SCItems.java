@@ -5,6 +5,7 @@ import com.adeahejshshsh.specialisedcells.items.ItemEnchantedBookCell;
 import com.adeahejshshsh.specialisedcells.items.ItemOreCell;
 import com.adeahejshshsh.specialisedcells.items.ItemTagBasedCell;
 import com.adeahejshshsh.specialisedcells.items.ItemTagWrapper;
+import com.adeahejshshsh.specialisedcells.items.ItemUnlimitedCell;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -52,6 +53,13 @@ public class SCItems {
     public static final DeferredItem<Item> ORE_CELL_16K = ITEMS.register("ore_cell_16k", () -> new ItemOreCell(2, 64, 63, 16, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_16K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_64K = ITEMS.register("ore_cell_64k", () -> new ItemOreCell(2.5, 128, 63, 64, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_64K, ORE_CELL_HOUSING));
     public static final DeferredItem<Item> ORE_CELL_256K = ITEMS.register("ore_cell_256k", () -> new ItemOreCell(3.0, 256, 63, 256, SCTags.ORE_CELL_STORABLE, CELL_COMPONENT_256K, ORE_CELL_HOUSING));
+
+    public static final DeferredItem<Item> UNLIMITED_DISK_HOUSING = ITEMS.register("unlimited_disk_housing", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> UNLIMITED_DISK_1K = ITEMS.register("unlimited_disk_1k", () -> new ItemUnlimitedCell(1.5, 1, CELL_COMPONENT_1K, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_4K = ITEMS.register("unlimited_disk_4k", () -> new ItemUnlimitedCell(2.0, 4, CELL_COMPONENT_4K, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_16K = ITEMS.register("unlimited_disk_16k", () -> new ItemUnlimitedCell(2.5, 16, CELL_COMPONENT_16K, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_64K = ITEMS.register("unlimited_disk_64k", () -> new ItemUnlimitedCell(3.0, 64, CELL_COMPONENT_64K, UNLIMITED_DISK_HOUSING));
+    public static final DeferredItem<Item> UNLIMITED_DISK_256K = ITEMS.register("unlimited_disk_256k", () -> new ItemUnlimitedCell(3.5, 256, CELL_COMPONENT_256K, UNLIMITED_DISK_HOUSING));
 
     public static final DeferredItem<ItemTagWrapper> TAG_WRAPPER = ITEMS.register("tag_wrapper", ItemTagWrapper::new);
 

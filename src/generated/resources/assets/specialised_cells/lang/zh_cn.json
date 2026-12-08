@@ -18,6 +18,12 @@
   "item.specialised_cells.ore_cell_64k": "64k ME 矿物元件",
   "item.specialised_cells.ore_cell_housing": "矿物元件外壳",
   "item.specialised_cells.tag_wrapper": "标签：%s",
+  "item.specialised_cells.unlimited_disk_16k": "16k ME 通用磁盘",
+  "item.specialised_cells.unlimited_disk_1k": "1k ME 通用磁盘",
+  "item.specialised_cells.unlimited_disk_256k": "256k ME 通用磁盘",
+  "item.specialised_cells.unlimited_disk_4k": "4k ME 通用磁盘",
+  "item.specialised_cells.unlimited_disk_64k": "64k ME 通用磁盘",
+  "item.specialised_cells.unlimited_disk_housing": "通用磁盘外壳",
   "itemGroup.specialised_cells": "专用存储元件",
   "specialised_cells.InvalidTag": "无效或缺失的标签",
   "specialised_cells.OnlyEmptyCellsCanBeDisassembled": "只有空的存储元件才能被拆解。"
