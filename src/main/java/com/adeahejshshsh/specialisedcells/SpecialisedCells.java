@@ -9,7 +9,9 @@ import appeng.items.storage.BasicStorageCell;
 import com.mojang.logging.LogUtils;
 import com.adeahejshshsh.specialisedcells.cells.SpecialisedCellHandler;
 import com.adeahejshshsh.specialisedcells.items.ItemEnchantedBookCell;
+import com.adeahejshshsh.specialisedcells.items.ItemOreCell;
 import com.adeahejshshsh.specialisedcells.items.ItemSpecialisedCell;
+import com.adeahejshshsh.specialisedcells.items.ItemUniversalCell;
 import com.adeahejshshsh.specialisedcells.storage.StorageManager;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -103,35 +105,37 @@ public class SpecialisedCells {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            ResourceLocation ARMORY_CELL_MODEL = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/armory_cell");
-            ResourceLocation ORE_CELL_MODEL = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/ore_cell");
-            ResourceLocation EB_CELL_MODEL = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/enchanted_cell");
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_1K.get(), ARMORY_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_4K.get(), ARMORY_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ARMORY_CELL_16K.get(), ARMORY_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_1K.get(), EB_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_4K.get(), EB_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ENCHANTED_BOOK_CELL_16K.get(), EB_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_1K.get(), ORE_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_4K.get(), ORE_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_16K.get(), ORE_CELL_MODEL);
-            StorageCellModels.registerModel(SCItems.ORE_CELL_64K.get(), ORE_CELL_MODEL);
+            // 驱动器/ME 箱子内的元件模型：按大类注册，覆盖所有档位（含前置提供的档位）
+            ResourceLocation armoryCellModel = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/armory_cell");
+            ResourceLocation oreCellModel = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/ore_cell");
+            ResourceLocation ebCellModel = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/enchanted_cell");
+            ResourceLocation universalCellModel = ResourceLocation.fromNamespaceAndPath(MODID, "block/drive/cells/universal_cell");
+            for (var register : SCItems.activeItemRegisters()) {
+                for (var entry : register.getEntries()) {
+                    if (!(entry.get() instanceof ItemSpecialisedCell cell)) {
+                        continue;
+                    }
+                    ResourceLocation model = cell instanceof ItemOreCell ? oreCellModel
+                            : cell instanceof ItemUniversalCell ? universalCellModel
+                            : cell instanceof ItemEnchantedBookCell ? ebCellModel
+                            : armoryCellModel;
+                    StorageCellModels.registerModel(cell, model);
+                }
+            }
         }
 
         @SubscribeEvent
         public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-            event.register(BasicStorageCell::getColor,
-                    SCItems.ARMORY_CELL_1K.get(),
-                    SCItems.ARMORY_CELL_4K.get(),
-                    SCItems.ARMORY_CELL_16K.get(),
-                    SCItems.ENCHANTED_BOOK_CELL_1K.get(),
-                    SCItems.ENCHANTED_BOOK_CELL_4K.get(),
-                    SCItems.ENCHANTED_BOOK_CELL_16K.get(),
-                    SCItems.ORE_CELL_1K.get(),
-                    SCItems.ORE_CELL_4K.get(),
-                    SCItems.ORE_CELL_16K.get(),
-                    SCItems.ORE_CELL_64K.get()
-            );
+            // 所有档位（含前置提供的档位）共用 AE2 的存储元件 LED 染色逻辑
+            java.util.List<net.minecraft.world.level.ItemLike> cells = new java.util.ArrayList<>();
+            for (var register : SCItems.activeItemRegisters()) {
+                for (var entry : register.getEntries()) {
+                    if (entry.get() instanceof ItemSpecialisedCell cell) {
+                        cells.add(cell);
+                    }
+                }
+            }
+            event.register(BasicStorageCell::getColor, cells.toArray(new net.minecraft.world.level.ItemLike[0]));
         }
     }
 }
