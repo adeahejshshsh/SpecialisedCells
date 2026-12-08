@@ -138,20 +138,33 @@ public final class SelfTest {
             check("book_cell_256k_capacity", book256.getTotalBytes() == 256 * 1024,
                     "bytes=" + book256.getTotalBytes(), failures);
 
-            // ---- 7. 通用磁盘：不限种类，1 物品 = 1 字节 ----
-            SpecialisedCellInventory unlimited = requireCell(new ItemStack(SCItems.UNLIMITED_DISK_1K.get()));
-            check("unlimited_no_type_cap", unlimited.getTotalItemTypes() > 1000,
-                    "types=" + unlimited.getTotalItemTypes(), failures);
-            long dirtFirst = unlimited.insert(AEItemKey.of(Items.DIRT), 1000, Actionable.MODULATE,
+            // ---- 7. 大类通用磁盘：本类物品不限种类，1 物品 = 1 字节 ----
+            SpecialisedCellInventory armoryUni = requireCell(new ItemStack(SCItems.ARMORY_UNIVERSAL_DISK_1K.get()));
+            check("universal_no_type_cap", armoryUni.getTotalItemTypes() > 1000,
+                    "types=" + armoryUni.getTotalItemTypes(), failures);
+            long swordFirst = armoryUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1000, Actionable.MODULATE,
                     IActionSource.empty());
-            check("unlimited_accepts_any_item", dirtFirst == 1000, "inserted=" + dirtFirst, failures);
-            long oreIntoUnlimited = unlimited.insert(AEItemKey.of(Items.DIAMOND_ORE), 1000, Actionable.MODULATE,
+            check("universal_accepts_category", swordFirst == 1000, "inserted=" + swordFirst, failures);
+            long oreRejectedByArmory = armoryUni.insert(AEItemKey.of(Items.DIAMOND_ORE), 10, Actionable.MODULATE,
                     IActionSource.empty());
-            // 1024 字节容量 − 1000 个泥土 − 2 个类型（每种 1 字节）= 22
-            check("unlimited_counts_one_item_per_byte", oreIntoUnlimited == 22,
-                    "inserted=" + oreIntoUnlimited, failures);
-            check("unlimited_multi_types", unlimited.getStoredItemTypes() == 2,
-                    "types=" + unlimited.getStoredItemTypes(), failures);
+            check("universal_rejects_other_category", oreRejectedByArmory == 0,
+                    "inserted=" + oreRejectedByArmory, failures);
+            // 1024 字节 − 1000 把剑 − 2 个类型（每种 1 字节）= 22
+            long axeSecond = armoryUni.insert(AEItemKey.of(Items.DIAMOND_AXE), 1000, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("universal_one_byte_per_item", axeSecond == 22, "inserted=" + axeSecond, failures);
+            check("universal_multi_types", armoryUni.getStoredItemTypes() == 2,
+                    "types=" + armoryUni.getStoredItemTypes(), failures);
+
+            // 矿物大类通用磁盘：收矿石、拒工具
+            SpecialisedCellInventory oreUni = requireCell(new ItemStack(SCItems.ORE_UNIVERSAL_DISK_16K.get()));
+            long oreAccepted = oreUni.insert(AEItemKey.of(Items.DIAMOND_ORE), 128, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("universal_ore_accepts_ore", oreAccepted == 128, "inserted=" + oreAccepted, failures);
+            long swordRejectedByOre = oreUni.insert(AEItemKey.of(Items.DIAMOND_SWORD), 1, Actionable.MODULATE,
+                    IActionSource.empty());
+            check("universal_ore_rejects_tool", swordRejectedByOre == 0,
+                    "inserted=" + swordRejectedByOre, failures);
 
             // ---- 8. MEGA 档位（1M ~ 256M） ----
             SpecialisedCellInventory megaOre = requireCell(new ItemStack(SCItems.ORE_CELL_256M.get()));
@@ -160,9 +173,10 @@ public final class SelfTest {
             long megaInsert = megaOre.insert(AEItemKey.of(Items.DIAMOND_ORE), 1_000_000, Actionable.MODULATE,
                     IActionSource.empty());
             check("ore_cell_256m_insert", megaInsert == 1_000_000, "inserted=" + megaInsert, failures);
-            SpecialisedCellInventory megaDisk = requireCell(new ItemStack(SCItems.UNLIMITED_DISK_256M.get()));
-            check("unlimited_disk_256m_capacity", megaDisk.getTotalBytes() == 256L * 1024 * 1024,
-                    "bytes=" + megaDisk.getTotalBytes(), failures);
+            SpecialisedCellInventory megaUniversal = requireCell(
+                    new ItemStack(SCItems.ORE_UNIVERSAL_DISK_256M.get()));
+            check("universal_256m_capacity", megaUniversal.getTotalBytes() == 256L * 1024 * 1024,
+                    "bytes=" + megaUniversal.getTotalBytes(), failures);
             SpecialisedCellInventory megaArmory = requireCell(new ItemStack(SCItems.ARMORY_CELL_1M.get()));
             check("armory_cell_1m_capacity", megaArmory.getTotalBytes() == 1024L * 1024,
                     "bytes=" + megaArmory.getTotalBytes(), failures);

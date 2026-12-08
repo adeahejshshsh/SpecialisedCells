@@ -37,17 +37,19 @@ public class SCLangProviderZh extends LanguageProvider {
         addItem(SCItems.ENCHANTED_BOOK_CELL_64K, "64k ME 附魔书元件");
         addItem(SCItems.ENCHANTED_BOOK_CELL_256K, "256k ME 附魔书元件");
 
-        addItem(SCItems.UNLIMITED_DISK_HOUSING, "通用磁盘外壳");
-        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k" }) {
-            add("item.specialised_cells.unlimited_disk_" + tier, tier + " ME 通用磁盘");
-        }
 
         for (var tier : new String[] { "1m", "4m", "16m", "64m", "256m" }) {
             var mega_tier = tier.substring(0, tier.length() - 1).toUpperCase() + "M";
             add("item." + SpecialisedCells.MODID + ".armory_cell_" + tier, mega_tier + " ME 军械元件");
             add("item." + SpecialisedCells.MODID + ".ore_cell_" + tier, mega_tier + " ME 矿物元件");
             add("item." + SpecialisedCells.MODID + ".enchanted_book_cell_" + tier, mega_tier + " ME 附魔书元件");
-            add("item." + SpecialisedCells.MODID + ".unlimited_disk_" + tier, mega_tier + " ME 通用磁盘");
+        }
+
+        for (var tier : new String[] { "1k", "4k", "16k", "64k", "256k", "1m", "4m", "16m", "64m", "256m" }) {
+            var label = tier.substring(0, tier.length() - 1).toUpperCase() + tier.substring(tier.length() - 1);
+            add("item." + SpecialisedCells.MODID + ".armory_universal_disk_" + tier, label + " ME 军械通用磁盘");
+            add("item." + SpecialisedCells.MODID + ".ore_universal_disk_" + tier, label + " ME 矿物通用磁盘");
+            add("item." + SpecialisedCells.MODID + ".enchanted_book_universal_disk_" + tier, label + " ME 附魔书通用磁盘");
         }
 
         add("itemGroup.specialised_cells", "专用存储元件");
