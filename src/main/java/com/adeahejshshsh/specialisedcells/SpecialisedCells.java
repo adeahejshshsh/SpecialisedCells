@@ -62,7 +62,9 @@ public class SpecialisedCells {
                 SCItems.ORE_CELL_1K, SCItems.ORE_CELL_4K, SCItems.ORE_CELL_16K, SCItems.ORE_CELL_64K,
                 SCItems.ORE_CELL_256K,
                 SCItems.ENCHANTED_BOOK_CELL_1K, SCItems.ENCHANTED_BOOK_CELL_4K, SCItems.ENCHANTED_BOOK_CELL_16K,
-                SCItems.ENCHANTED_BOOK_CELL_64K, SCItems.ENCHANTED_BOOK_CELL_256K
+                SCItems.ENCHANTED_BOOK_CELL_64K, SCItems.ENCHANTED_BOOK_CELL_256K,
+                SCItems.UNLIMITED_DISK_1K, SCItems.UNLIMITED_DISK_4K, SCItems.UNLIMITED_DISK_16K,
+                SCItems.UNLIMITED_DISK_64K, SCItems.UNLIMITED_DISK_256K
         );
         for (var itemCell : itemCells) {
             Item cellItem = itemCell.get();
